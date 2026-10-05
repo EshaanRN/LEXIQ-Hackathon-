@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { Plus, Shuffle } from "lucide-react";
+import { Flame, Plus, Shuffle } from "lucide-react";
 import { SwipeCard } from "@/components/SwipeCard";
 import { HUD, RankBar } from "@/components/HUD";
 import { XPToast } from "@/components/XPToast";
@@ -23,6 +23,8 @@ import {
   markCheckpointPromptShown,
   shouldShowCheckpointPrompt,
   reshuffleFeed,
+  isTrendingMode,
+  setTrendingMode,
 } from "@/lib/game-store";
 import type { VocabWord } from "@/data/vocab";
 
@@ -40,6 +42,7 @@ function Feed() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [addInitial, setAddInitial] = useState("");
+  const [trending, setTrending] = useState(isTrendingMode());
 
   useEffect(() => { loadCustomVocab(); }, []);
 
@@ -170,6 +173,23 @@ function Feed() {
         }}
       />
       
+      <div className="mt-2 mx-5">
+        <button
+          onClick={() => {
+            const on = !trending;
+            setTrendingMode(on);
+            setTrending(on);
+            const initial: VocabWord[] = [];
+            for (let i = 0; i < 3; i++) initial.push(nextWord(initial.map((x) => x.id)));
+            setQueue(initial);
+          }}
+          aria-pressed={trending}
+          className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest ring-1 transition ${trending ? "bg-primary text-primary-foreground ring-primary" : "bg-surface-2 text-foreground ring-border hover:bg-surface-3"}`}
+        >
+          <Flame className="h-4 w-4" />
+          {trending ? "Recent SAT words on · tap to go back" : "Reset feed: recent SAT words"}
+        </button>
+      </div>
       <div className="mt-2 flex items-center gap-2 mx-5">
         <div className="flex-1"><SearchBar onSelect={setViewing} onAddRequest={(q) => { setAddInitial(q); setAddOpen(true); }} /></div>
         <button

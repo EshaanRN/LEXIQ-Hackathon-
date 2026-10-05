@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { VOCAB, type VocabWord, type ExamType } from "@/data/vocab";
 import { VOCAB_ALL, wordMatchesExam, applyExamVariant } from "@/data/vocab-all";
 import { defaultAvatar, defaultOwned, type AvatarConfig } from "@/lib/avatar";
+import { TRENDING_SAT_WORDS } from "@/data/trending-sat";
 
 export type Mastery = "unknown" | "learning" | "practicing" | "familiar" | "mastered";
 
@@ -636,7 +637,29 @@ function rememberShown(id: string) {
   shownCounter += 1;
 }
 
+let trendingMode = false;
+const TRENDING_SET = new Set(TRENDING_SAT_WORDS.map((w) => w.toLowerCase()));
+export function isTrendingMode() { return trendingMode; }
+/** Reset the feed and switch between recent-SAT trending words and the normal mix. */
+export function setTrendingMode(on: boolean) {
+  trendingMode = on;
+  recentlyShown = [];
+  shownCounter = 0;
+  pushToast({ label: on ? "Feed reset: words from recent SATs" : "Back to your normal feed" });
+}
+
 export function nextWord(exclude?: string | string[]): VocabWord {
+  if (trendingMode) {
+    const ex = new Set<string>(Array.isArray(exclude) ? exclude : exclude ? [exclude] : []);
+    const all = VOCAB_ALL.filter((w) => TRENDING_SET.has(w.word.toLowerCase()) && !ex.has(w.id));
+    const fresh = all.filter((w) => !recentlyShown.includes(w.id));
+    const src = fresh.length ? fresh : all;
+    if (src.length) {
+      const pick = src[Math.floor(Math.random() * src.length)];
+      rememberShown(pick.id);
+      return pick;
+    }
+  }
   const pool = examPool();
   const total = state.wordsLearnedTotal;
   const excludeIds = new Set<string>(
