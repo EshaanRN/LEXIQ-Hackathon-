@@ -5,7 +5,7 @@ import owlAsset from "@/assets/lexiq-owl-transparent.png.asset.json";
 const owl = owlAsset.url;
 
 export function BottomNav() {
-  const isTransitioning = useRouterState({ select: (s) => s.isLoading || s.isTransitioning });
+  const isTransitioning = useRouterState({ select: (s) => s.isLoading });
   const onCoach = useRouterState({ select: (s) => s.location.pathname.startsWith("/coach") });
 
   return (

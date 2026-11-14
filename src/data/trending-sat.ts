@@ -1,7 +1,22 @@
-/** Words students reported from recent Digital SAT tests (r/SAT recaps,
- *  Bluebook practice, and question-bank roundups, 2025–2026). Matched by
- *  word text against the main vocab list. */
+/** Curated SAT vocabulary, not a verified list of live exam answers.
+ * Includes official practice terms, unverified student reports, and editorial picks. */
+export const SAT_WORD_SOURCES = [
+  {
+    url: "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-6-digital.pdf",
+    evidence: "official-practice",
+    words: ["overtly", "prudently", "cordially", "inadvertently"],
+    location: "Reading and Writing, module 1, question 2 (answer choices)",
+  },
+  {
+    url: "https://www.mrjohnstestprep.com/the-august-2026-sat-vocab-survey-quiz-int-version/",
+    evidence: "student-reported",
+    words: ["precipitation", "supplement", "complicate", "habituate", "regale", "tentative", "nominal", "imbue", "heterogeneous"],
+    location: "August 2026 recap based on r/SAT reports; not verified by College Board",
+  },
+] as const;
+
 export const TRENDING_SAT_WORDS: string[] = [
+  "precipitation", "overtly", "prudently", "cordially", "inadvertently",
   "eschew", "ubiquitous", "ubiquity", "substantiate", "unequivocal", "equivocal",
   "perfunctory", "proxy", "iconoclastic", "iconoclasm", "contrived", "contrivance",
   "precipitate", "precipitating", "engender", "elicit", "assuage", "supplement",

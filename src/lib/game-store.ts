@@ -645,7 +645,7 @@ export function setTrendingMode(on: boolean) {
   trendingMode = on;
   recentlyShown = [];
   shownCounter = 0;
-  pushToast({ label: on ? "Feed reset: words from recent SATs" : "Back to your normal feed" });
+  pushToast({ label: on ? "SAT focus: practice words and recent student reports" : "Back to your For You feed" });
 }
 
 export function nextWord(exclude?: string | string[]): VocabWord {
@@ -797,10 +797,20 @@ export function removeSelectedExam(e: Exclude<ExamType, "both">) {
 }
 
 /** Clear the module-local "recently shown" buffer so the feed reshuffles with fresh picks. */
-export function reshuffleFeed() {
-  recentlyShown = [];
+export function reshuffleFeed(exclude: string[] = []) {
+  recentlyShown = [...new Set(exclude)].slice(0, RECENT_BUFFER);
   shownCounter = 0;
-  pushToast({ label: "Feed shuffled. Fresh set of words coming up." });
+  pushToast({ label: "Feed refreshed. Your learning progress is unchanged." });
+}
+
+/** Replace the visible queue without resetting mastery, XP, goals, or exam mode. */
+export function refreshFeed(currentIds: string[] = []): VocabWord[] {
+  reshuffleFeed(currentIds);
+  const queue: VocabWord[] = [];
+  for (let i = 0; i < 3; i++) {
+    queue.push(nextWord([...currentIds, ...queue.map((word) => word.id)]));
+  }
+  return queue;
 }
 
 /** Re-arm the onboarding tutorial so it plays again on next visit to /app. */

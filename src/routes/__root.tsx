@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -38,7 +39,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -95,8 +96,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Lexiq | SAT & ACT Vocabulary Learning App" },
       { name: "twitter:description", content: "Lexiq helps students master SAT and ACT vocabulary using smart flashcards, memory tools, and personalized learning designed to improve test scores." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/W3lAJc7pXvaPaEQVGvhEyATsQaz1/social-images/social-1781376513010-ECCD4186-0761-4804-9F8D-9AEF5CEECC02.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/W3lAJc7pXvaPaEQVGvhEyATsQaz1/social-images/social-1781376513010-ECCD4186-0761-4804-9F8D-9AEF5CEECC02.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

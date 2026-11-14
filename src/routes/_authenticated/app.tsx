@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { Flame, Plus, Shuffle } from "lucide-react";
+import { Flame, Plus, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { SwipeCard } from "@/components/SwipeCard";
 import { HUD, RankBar } from "@/components/HUD";
 import { XPToast } from "@/components/XPToast";
@@ -22,7 +23,7 @@ import {
   snoozeCheckpoint,
   markCheckpointPromptShown,
   shouldShowCheckpointPrompt,
-  reshuffleFeed,
+  refreshFeed,
   isTrendingMode,
   setTrendingMode,
 } from "@/lib/game-store";
@@ -30,6 +31,14 @@ import type { VocabWord } from "@/data/vocab";
 
 export const Route = createFileRoute("/_authenticated/app")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "For You · LEXIQ SAT & ACT Vocabulary" },
+    { name: "description", content: "Study SAT and ACT vocabulary in your personalized LEXIQ feed." },
+    { property: "og:title", content: "For You · LEXIQ SAT & ACT Vocabulary" },
+    { property: "og:description", content: "Build vocabulary with personalized practice and curated SAT words." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Feed,
 });
 
@@ -139,8 +148,8 @@ function Feed() {
   // Desktop keyboard shortcuts
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (learning) return;
-      if (e.target instanceof HTMLElement && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (learning || viewing || addOpen || showTutorial || checkpointPrompt) return;
+      if (e.target instanceof HTMLElement && (e.target.closest("input, textarea, button, a, [role='dialog']") || e.target.isContentEditable)) return;
       if (e.key === "ArrowRight") { e.preventDefault(); handleKnown(); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); handleUnknown(); }
       else if (e.key === "Enter") { e.preventDefault(); advance(); }
@@ -152,7 +161,7 @@ function Feed() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [queue, learning]);
+  }, [queue, learning, viewing, addOpen, showTutorial, checkpointPrompt]);
 
   return (
     <main className="mx-auto flex h-[100dvh] min-h-[100dvh] w-full max-w-2xl flex-col pb-20">
@@ -174,7 +183,8 @@ function Feed() {
       />
       
       <div className="mt-2 mx-5">
-        <button
+        <Button
+          variant={trending ? "default" : "secondary"}
           onClick={() => {
             const on = !trending;
             setTrendingMode(on);
@@ -187,27 +197,23 @@ function Feed() {
           className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest ring-1 transition ${trending ? "bg-primary text-primary-foreground ring-primary" : "bg-surface-2 text-foreground ring-border hover:bg-surface-3"}`}
         >
           <Flame className="h-4 w-4" />
-          {trending ? "Recent SAT words on · tap to go back" : "Reset feed: recent SAT words"}
-        </button>
+          {trending ? "SAT focus on" : "SAT practice & reported words"}
+        </Button>
       </div>
       <div className="mt-2 flex items-center gap-2 mx-5">
         <div className="flex-1"><SearchBar onSelect={setViewing} onAddRequest={(q) => { setAddInitial(q); setAddOpen(true); }} /></div>
-        <button
+        <Button
+          variant="secondary"
+          size="icon"
           onClick={() => {
-            reshuffleFeed();
-            const initial: VocabWord[] = [];
-            for (let i = 0; i < 3; i++) {
-              const w = nextWord(initial.map((x) => x.id));
-              initial.push(w);
-            }
-            setQueue(initial);
+            setQueue(refreshFeed(queue.map((word) => word.id)));
           }}
           className="shrink-0 grid h-10 w-10 place-items-center rounded-full bg-surface-2 text-muted-foreground ring-1 ring-border hover:bg-surface-3 hover:text-foreground"
-          aria-label="Shuffle to a fresh set of words"
-          title="Shuffle feed — get a new set of words"
+          aria-label="Refresh For You feed"
+          title="Refresh For You feed"
         >
-          <Shuffle className="h-4 w-4" />
-        </button>
+          <RefreshCw className="h-4 w-4" />
+        </Button>
         <button
           onClick={() => { setAddInitial(""); setAddOpen(true); }}
           className="shrink-0 grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/30 hover:bg-primary/25"
