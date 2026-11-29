@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { openCookieSettings } from "@/components/CookieConsent";
 import {
   ArrowRight,
@@ -238,8 +238,72 @@ export function LandingPage() {
       }
     } catch { /* noop */ }
   }, []);
+
+  // Playful layer: mouse parallax, confetti on tap, bouncy scroll reveals.
+  const rootRef = useRef<HTMLElement | null>(null);
+  const [bursts, setBursts] = useState<{ id: number; x: number; y: number }[]>([]);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    let raf = 0;
+    const onMove = (e: MouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty("--mx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        el.style.setProperty("--my", (e.clientY / window.innerHeight - 0.5).toFixed(3));
+      });
+    };
+    window.addEventListener("mousemove", onMove);
+    const io = new IntersectionObserver(
+      (es) => es.forEach((x) => x.isIntersecting && x.target.classList.add("kf-in")),
+      { threshold: 0.15 },
+    );
+    el.querySelectorAll("section").forEach((sec, i) => {
+      if (i === 0) return;
+      sec.classList.add("kf-reveal");
+      io.observe(sec);
+    });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      io.disconnect();
+    };
+  }, []);
+  const pop = (e: React.MouseEvent) => {
+    const id = Date.now() + Math.random();
+    setBursts((b) => [...b, { id, x: e.clientX, y: e.clientY }]);
+    setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), 900);
+  };
+
   return (
-    <main className="relative min-h-screen overflow-hidden">
+    <main ref={rootRef} onClick={pop} className="kf relative min-h-screen overflow-hidden">
+      {bursts.map((b) => (
+        <div key={b.id} aria-hidden className="pointer-events-none fixed z-50" style={{ left: b.x, top: b.y }}>
+          {Array.from({ length: 10 }).map((_, i) => (
+            <span key={i} className="kf-spark" style={{ ["--a" as string]: `${i * 36}deg`, background: i % 2 ? "var(--primary)" : "var(--accent)" }} />
+          ))}
+        </div>
+      ))}
+      <style>{`
+        .kf { --mx:0; --my:0; }
+        .kf-word { display:inline-block; animation: kf-popin .8s cubic-bezier(.3,1.6,.5,1) both; transition: transform .25s cubic-bezier(.3,1.6,.5,1); cursor: default; }
+        .kf-word:hover { transform: translateY(-8px) rotate(-3deg) scale(1.05); }
+        .kf-par { transform: translate(calc(var(--mx) * -24px), calc(var(--my) * -16px)); transition: transform .2s ease-out; }
+        .kf-btn { box-shadow: 0 6px 0 color-mix(in oklab, var(--primary) 55%, black), 0 18px 36px -12px color-mix(in oklab, var(--primary) 60%, transparent); transition: transform .15s, box-shadow .15s; }
+        .kf-btn:hover { transform: translateY(-3px) scale(1.04); }
+        .kf-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in oklab, var(--primary) 55%, black); }
+        .kf-bob { animation: kf-bob 3s ease-in-out infinite; transition: transform .2s; }
+        .kf-bob:hover { transform: scale(1.12) rotate(-3deg); }
+        .kf-reveal { opacity:0; transform: translateY(40px) scale(.97); transition: opacity .8s, transform .8s cubic-bezier(.3,1.4,.5,1); }
+        .kf-reveal.kf-in { opacity:1; transform:none; }
+        .kf-spark { position:absolute; width:10px; height:10px; border-radius:50%; margin:-5px; animation: kf-spark .8s ease-out forwards; }
+        @keyframes kf-spark { to { transform: rotate(var(--a)) translateX(70px) scale(.2); opacity:0; } }
+        @keyframes kf-popin { 0% { opacity:0; transform: translateY(50px) scale(.6); } }
+        @keyframes kf-bob { 0%,100% { translate:0 0; } 50% { translate:0 -6px; } }
+        @media (prefers-reduced-motion: reduce) {
+          .kf *, .kf *::after { animation: none !important; }
+          .kf-reveal { opacity:1; transform:none; }
+        }
+      `}</style>
       {/* Ambient orbs */}
       <div className="pointer-events-none absolute inset-0 -z-20">
         <div className="absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]" />
@@ -258,7 +322,7 @@ export function LandingPage() {
 
       {/* HERO */}
       <section className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 pt-8 pb-24 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <FloatingWords />
+        <div className="kf-par pointer-events-none absolute inset-0"><FloatingWords /></div>
 
         <div className="relative text-center lg:text-left">
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 inline-flex items-center gap-2 rounded-full bg-surface-2/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground ring-1 ring-border backdrop-blur">
@@ -267,9 +331,9 @@ export function LandingPage() {
           </div>
 
           <h1 className="animate-in fade-in slide-in-from-bottom-4 duration-700 mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-            <span className="block">1,000 words</span>
-            <span className="block text-muted-foreground/70">between you</span>
-            <span className="relative inline-block">
+            <span className="kf-word block" style={{ animationDelay: ".1s" }}>1,000 words</span>
+            <span className="kf-word block text-muted-foreground/70" style={{ animationDelay: ".3s" }}>between you</span>
+            <span className="kf-word relative inline-block" style={{ animationDelay: ".5s" }}>
               <span className="bg-gradient-to-br from-primary via-accent to-primary bg-[length:200%_200%] bg-clip-text text-transparent [animation:lex-aurora_6s_ease-in-out_infinite]">
                 and a 1500.
               </span>
@@ -304,7 +368,7 @@ export function LandingPage() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300 mt-8 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
             <Link
               to="/auth"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] glow-primary"
+              className="group inline-flex items-center gap-2 kf-btn rounded-full bg-primary px-8 py-4 font-display text-base font-black uppercase tracking-widest text-primary-foreground"
             >
               Get started — free
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -318,16 +382,16 @@ export function LandingPage() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground lg:justify-start">
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" />No credit card</span>
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" />2,000+ test words</span>
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" />5 min a day</span>
+            <span className="kf-bob inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 font-semibold ring-1 ring-border"><CheckCircle2 className="h-3.5 w-3.5 text-success" />No credit card</span>
+            <span className="kf-bob inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 font-semibold ring-1 ring-border"><CheckCircle2 className="h-3.5 w-3.5 text-success" />2,000+ test words</span>
+            <span className="kf-bob inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 font-semibold ring-1 ring-border"><CheckCircle2 className="h-3.5 w-3.5 text-success" />5 min a day</span>
           </div>
 
           <LiveTicker />
         </div>
 
         {/* Phone mockup */}
-        <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 relative mx-auto px-12 py-10 [perspective:1400px]">
+        <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 kf-par relative mx-auto px-12 py-10 [perspective:1400px]">
           <PhoneMockup />
         </div>
       </section>
