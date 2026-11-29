@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { openCookieSettings } from "@/components/CookieConsent";
+import { Nox } from "@/components/Nox";
 import {
   ArrowRight,
   Sparkles,
@@ -325,6 +326,9 @@ export function LandingPage() {
         <div className="kf-par pointer-events-none absolute inset-0"><FloatingWords /></div>
 
         <div className="relative text-center lg:text-left">
+          <div className="mb-4 flex justify-center lg:justify-start">
+            <Nox size={88} mood="happy" message="Hoo-hoo! I'm Nox. Let's learn some words!" intro playful />
+          </div>
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 inline-flex items-center gap-2 rounded-full bg-surface-2/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground ring-1 ring-border backdrop-blur">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             2,000+ real SAT &amp; ACT words
@@ -409,17 +413,6 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* SCORE GAIN + STATS */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <ScoreGain />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            <Stat big="+180" label="avg. vocab section points" />
-            <Stat big="2,000+" label="high-frequency SAT & ACT words" />
-            <Stat big="5 min" label="a day is enough" />
-          </div>
-        </div>
-      </section>
 
       {/* FEATURE GRID */}
       <section className="mx-auto w-full max-w-6xl px-6 py-20">
@@ -443,108 +436,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* HOW IT FITS A STUDY ROUTINE */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <SectionLabel>How students use it</SectionLabel>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          Five minutes that fit anywhere.
-        </h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Lexiq is new, so we'd rather show you the app than quote reviews we can't prove.
-          Here's how a study day usually looks.
-        </p>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          <Feature icon={<Clock className="h-5 w-5" />} title="Morning: one deck"
-            body="Swipe through today's words on the bus. Right if you know it, left if you don't." />
-          <Feature icon={<Target className="h-5 w-5" />} title="Evening: one checkpoint"
-            body="Prove a handful of words by typing or speaking the meaning, and see what still needs work." />
-          <Feature icon={<Brain className="h-5 w-5" />} title="Stuck? Ask Nox"
-            body="The built-in coach breaks a confusing word down into roots, synonyms, and test context." />
-        </div>
-      </section>
 
-      {/* WHAT'S INSIDE */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <SectionLabel>What's inside</SectionLabel>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          Five tools. One streak.
-        </h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Every screen in Lexiq is built around a single loop: see a word,
-          decide if you know it, prove it, level up.
-        </p>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          <Tool icon={<Sparkles className="h-5 w-5" />} title="Swipe" body="Your personalized deck. Right if you own it, left to learn it." />
-          <Tool icon={<Target className="h-5 w-5" />} title="Test" body="AI checkpoints grade your definitions, sentences, and pronunciation." />
-          <Tool icon={<TrendingUp className="h-5 w-5" />} title="Stats" body="See your mastery curve, weak areas, and projected SAT/ACT gain." />
-          <Tool icon={<Heart className="h-5 w-5" />} title="Avatar" body="Earn coins, unlock looks, and make your profile yours." />
-          <Tool icon={<ShoppingBag className="h-5 w-5" />} title="Shop" body="Spend coins on themes, boosts, and streak freezes." />
-        </div>
-      </section>
-
-      {/* HOW WE GRADE */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <SectionLabel>AI checkpoints</SectionLabel>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          You can't fake mastery here.
-        </h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          <Feature icon={<BookOpen className="h-5 w-5" />} title="Define it"
-            body="Write the meaning in your own words. AI checks accuracy, not memorization." />
-          <Feature icon={<PenLine className="h-5 w-5" />} title="Use it"
-            body="Drop the word into a real sentence. We grade context, grammar, and nuance." />
-          <Feature icon={<Mic className="h-5 w-5" />} title="Say it"
-            body="Pronounce it aloud. Speech recognition scores you on the spot." />
-        </div>
-      </section>
-
-      {/* COMPARISON */}
-      <section className="mx-auto w-full max-w-5xl px-6 py-20">
-        <SectionLabel>Why not flashcards</SectionLabel>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          Lexiq vs. the way you've been doing it.
-        </h2>
-        <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card/60 backdrop-blur">
-          <div className="grid grid-cols-3 border-b border-border bg-surface-2/40 px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground sm:px-6">
-            <span></span>
-            <span className="text-center text-foreground">Lexiq</span>
-            <span className="text-center">Old-school flashcards</span>
-          </div>
-          {[
-            ["Personalized to your level", true, false],
-            ["Spaced repetition that actually adapts", true, false],
-            ["Grades your real understanding", true, false],
-            ["Streaks, XP, coins, ranks", true, false],
-            ["Works on the bus, in line, in bed", true, true],
-            ["Costs nothing to start", true, true],
-          ].map(([label, a, b], i) => (
-            <div
-              key={i}
-              className="grid grid-cols-3 items-center border-b border-border/60 px-4 py-4 text-sm last:border-b-0 sm:px-6"
-            >
-              <span className="text-muted-foreground">{label as string}</span>
-              <span className="flex justify-center">
-                {a ? <CheckCircle2 className="h-5 w-5 text-success" /> : <X className="h-5 w-5 text-muted-foreground/50" />}
-              </span>
-              <span className="flex justify-center">
-                {b ? <CheckCircle2 className="h-5 w-5 text-success/70" /> : <X className="h-5 w-5 text-muted-foreground/50" />}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* TRUST */}
-      <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <div className="grid gap-4 md:grid-cols-3">
-          <TrustCard icon={<ShieldCheck className="h-5 w-5" />} title="Private by default"
-            body="Your progress is yours. We never sell data and never show ads." />
-          <TrustCard icon={<Clock className="h-5 w-5" />} title="Built for 5-minute sessions"
-            body="No 45-minute study blocks. Open it between classes, ship a streak." />
-          <TrustCard icon={<Brain className="h-5 w-5" />} title="Based on what actually shows up"
-            body="Every word is pulled from real SAT and ACT release tests — no filler." />
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="mx-auto w-full max-w-3xl px-6 py-20">

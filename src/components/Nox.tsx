@@ -33,13 +33,34 @@ export function Nox({
   size = 96,
   speaking: speakingProp,
   intro = false,
+  playful = false,
 }: {
   message?: string;
   mood?: NoxMood;
   size?: number;
   speaking?: boolean;
   intro?: boolean;
+  /** Extra-lively: periodic wing-flap hops, and a flap when tapped. */
+  playful?: boolean;
 }) {
+  // Wing flap bursts: always during intro/happy/excited, and periodically when playful
+  const [flapKey, setFlapKey] = useState(0);
+  const [flapping, setFlapping] = useState(intro);
+  const flap = () => { setFlapKey((k) => k + 1); setFlapping(true); };
+  useEffect(() => {
+    if (!flapping) return;
+    const t = window.setTimeout(() => setFlapping(false), 1300);
+    return () => window.clearTimeout(t);
+  }, [flapping, flapKey]);
+  useEffect(() => {
+    if (mood === "happy" || mood === "excited") flap();
+  }, [mood]);
+  useEffect(() => {
+    if (!playful) return;
+    const id = window.setInterval(flap, 4500);
+    return () => window.clearInterval(id);
+  }, [playful]);
+
   // Speaking burst
   const [speaking, setSpeaking] = useState(false);
   const lastMsg = useRef<string | undefined>(undefined);
@@ -156,12 +177,34 @@ export function Nox({
           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" as const }}
         />
 
+        {/* Wings — flap like a real bird */}
+        {(["left", "right"] as const).map((side) => (
+          <motion.span
+            key={`${side}-${flapKey}`}
+            aria-hidden
+            className="absolute top-[42%] h-[34%] w-[24%] rounded-[60%_40%_60%_40%] bg-gradient-to-b from-primary to-accent shadow-lg"
+            style={{
+              [side]: "8%",
+              transformOrigin: side === "left" ? "100% 15%" : "0% 15%",
+            }}
+            initial={{ rotate: side === "left" ? 20 : -20 }}
+            animate={flapping
+              ? { rotate: side === "left" ? [20, -55, 15, -50, 12, -40, 20] : [-20, 55, -15, 50, -12, 40, -20] }
+              : { rotate: side === "left" ? [20, 10, 20] : [-20, -10, -20] }}
+            transition={flapping
+              ? { duration: 1.2, ease: "easeInOut" }
+              : { duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          />
+        ))}
+
         {/* Main container: entrance glide on outer wrapper */}
         <motion.div
           className="absolute inset-0"
           variants={entranceVariants}
           initial={isEntering ? "hidden" : false}
           animate="visible"
+          onClick={flap}
+          style={{ cursor: "pointer" }}
         >
           {/* Breathing layer */}
           <motion.div
@@ -173,14 +216,18 @@ export function Nox({
             <motion.div
               key={mood}
               className="h-full w-full"
-              animate={burst
+              animate={flapping && !isEntering
+                ? { y: [0, -14, -4, -16, -2, -10, 0], rotate: [0, -4, 3, -3, 2, 0, 0] }
+                : burst
                 ? { y: burst.y, scale: burst.scale }
                 : isEntering
                   ? wingFlapAnim
                   : speaking
                     ? speakAnim
                     : idleAnim}
-              transition={burst
+              transition={flapping && !isEntering
+                ? { duration: 1.2, ease: "easeInOut" }
+                : burst
                 ? { duration: burst.duration, ease: "easeOut" }
                 : undefined}
               style={{ transformOrigin: "50% 65%" }}
