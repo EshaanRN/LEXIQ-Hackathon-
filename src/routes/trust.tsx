@@ -89,16 +89,15 @@ function TrustPage() {
           <Block title="Data minimisation">
             We ask only for what the app needs: an email address to hold your account, the study
             preferences you choose, and your learning progress. We do not request your phone number,
-            location, contacts, camera, or files, and the microphone is used only while you are in
+            location, contacts, or camera. Imported documents are only read when you select them; originals are not stored. The microphone is used only while you are in
             Speaking Mode.
           </Block>
 
           <Block title="Third-party code in the app">
-            The app loads: our hosting and database provider (sign-in, data), our AI gateway (word
-            explanations and pronunciations), Paddle (checkout, only on payment pages), and — only if
-            you accept advertising cookies — Google's ad script on the free tier. Optional analytics
-            and advertising scripts are never loaded before you consent, and consent can be changed
-            at any time from "Cookie settings" on the Cookie Policy page, your profile, or the home page footer.
+            The app uses managed hosting, account storage, and AI explanations and pronunciations.
+            For document imports, only extracted text is sent to create cards. No advertising scripts
+            or optional analytics scripts are loaded. Cookie settings are available on the Cookie
+            Policy page, your profile, and the home page footer.
           </Block>
 
           <Block title="Emails we send">
@@ -114,10 +113,9 @@ function TrustPage() {
           </Block>
 
           <Block title="Pricing & claims">
-            Premium pricing is shown in full before checkout with no setup or hidden fees, taxes are
-            calculated by Paddle at checkout, and subscriptions can be cancelled at any time. Any
-            score figures in our marketing are student-reported goals and illustrative examples, not
-            guaranteed results, and we do not publish reviews or testimonials we cannot verify.
+            All study tools are free, with no advertising or premium upgrades. Existing subscription
+            holders retain access to cancellation and historical billing. We do not guarantee exam
+            scores or publish unverifiable reviews. Review AI-generated cards for accuracy.
           </Block>
 
           <Block title="Shared responsibility">

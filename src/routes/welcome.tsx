@@ -5,18 +5,20 @@ export const Route = createFileRoute("/welcome")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Lexiq — Master SAT & ACT vocabulary, one swipe at a time" },
+      { title: "Welcome to LEXIQ — Your vocabulary flashcards" },
       {
         name: "description",
         content:
-          "Lexiq turns vocabulary prep into a daily habit. Swipe through SAT and ACT words tailored to you, level up, and walk into test day ready.",
+          "Create class flashcards from documents and study vocabulary with clear definitions and examples.",
       },
-      { property: "og:title", content: "Lexiq — SAT & ACT vocabulary, gamified" },
+      { property: "og:title", content: "Welcome to LEXIQ — Your vocabulary flashcards" },
       {
         property: "og:description",
         content:
-          "A beautiful, addictive way to master the words that show up on the SAT and ACT.",
+          "Your class lists, memorable terms, and built-in SAT and ACT collections.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LandingPage,

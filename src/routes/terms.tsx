@@ -6,9 +6,9 @@ export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
       { title: "Terms of Service · Lexiq" },
-      { name: "description", content: "Lexiq Terms of Service: accounts, acceptable use, subscriptions, intellectual property, advertising, disclaimers, and limitation of liability." },
+      { name: "description", content: "Lexiq Terms of Service: accounts, acceptable use, class document imports, intellectual property, disclaimers, and limitation of liability." },
       { property: "og:title", content: "Terms of Service · Lexiq" },
-      { property: "og:description", content: "The agreement between you and Lexiq when you use our SAT & ACT vocabulary app." },
+      { property: "og:description", content: "The agreement between you and Lexiq when you use our vocabulary and term-memorization app." },
       { property: "og:url", content: "https://learnlexiq.com/terms" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/terms" }],
@@ -24,7 +24,7 @@ function TermsPage() {
           ← Back
         </button>
         <h1 className="mt-4 font-display text-3xl font-bold">Terms of Service</h1>
-        <p className="mt-2 text-sm text-white/60">Last updated: June 19, 2026</p>
+        <p className="mt-2 text-sm text-white/60">Last updated: December 5, 2026</p>
         <p className="mt-2 text-xs text-white/60">
           See also: <Link to="/privacy" className="underline">Privacy Policy</Link> ·{" "}
           <Link to="/cookies" className="underline">Cookie Policy</Link> ·{" "}
@@ -62,8 +62,7 @@ function TermsPage() {
             </ul>
             You may deny or revoke any of these permissions in your browser at any time. Denying microphone access only
             disables Speaking Mode; the rest of the Service continues to work. The Service does not request access to
-            your camera, location, contacts, photos, or files — if it ever appears to, stop using it and contact
-            support.
+            your camera, location, or contacts. Document imports read only the file you deliberately select; extracted text is sent to generate study cards.
           </Block>
 
           <Block title="4. Acceptable use">
@@ -74,7 +73,7 @@ function TermsPage() {
               <li>Interfere with, overload, or disrupt the Service or any user's use of it.</li>
               <li>Use the Service to harass, defraud, or harm others, or to violate any law.</li>
               <li>Resell, sublicense, or commercially exploit the Service without our written permission.</li>
-              <li>Bypass technical limits, rate limits, paywalls, or advertising.</li>
+              <li>Bypass technical limits or rate limits.</li>
             </ul>
             We may suspend or terminate accounts that violate these rules, with or without notice.
           </Block>
@@ -93,35 +92,14 @@ function TermsPage() {
             study. No other rights are granted by implication.
           </Block>
 
-          <Block title="7. Premium, subscriptions & payments (Merchant of Record)">
-            Lexiq may offer Premium subscriptions and digital purchases. Pricing, features, and availability are shown
-            at checkout and may change with notice.
-            <p className="mt-2">
-              <strong>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of
-              Record for all our orders. Paddle provides all customer service inquiries and handles returns, billing
-              support, and sales tax collection and remittance.</strong> Payment, billing, taxes, cancellation and
-              refund mechanics are governed by the{" "}
-              <a className="underline" href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer">
-                Paddle Checkout Buyer Terms
-              </a>{" "}
-              in addition to these Terms.
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Subscriptions renew automatically at the end of each billing period until cancelled.</li>
-              <li>You can cancel anytime from the Billing screen; access continues until the end of the current period.</li>
-              <li>We offer a 30-day money-back guarantee — see our <Link to="/refund" className="underline">Refund Policy</Link>.</li>
-              <li>EEA/UK consumers may withdraw within 14 days unless they have begun consuming the digital content with prior consent.</li>
-              <li>Applicable taxes are calculated and collected by Paddle at checkout.</li>
-            </ul>
-            We do not store full card numbers. Card and bank details are handled by Paddle.
+          <Block title="7. Free study tools and previous purchases">
+            LEXIQ's vocabulary flashcards, document imports, custom quizzes, and SAT/ACT study tools are
+            free. No new premium subscriptions are offered. Previous subscriptions do not automatically
+            cancel; use “Manage previous purchases” in your profile to manage or cancel through Paddle.
+            Existing purchase refund rights remain described in our <Link to="/refund" className="underline">Refund Policy</Link>.
           </Block>
-
-
           <Block title="8. Advertising">
-            The free tier of the Service is supported by advertising. We aim to keep ads non-intrusive and never to
-            interrupt active tests, checkpoints, or onboarding. Ads are clearly labeled as "Sponsored". Ad networks we
-            work with may set their own cookies and process limited data (e.g. coarse location, device type) under their
-            own privacy policies. Premium subscribers see no ads.
+            LEXIQ does not display advertisements or load advertising scripts.
           </Block>
 
           <Block title="9. User conduct guidelines">
@@ -131,7 +109,7 @@ function TermsPage() {
           </Block>
 
           <Block title="10. Educational disclaimer">
-            Lexiq is a study aid. We do not guarantee any particular SAT, ACT, or other exam score. The Service is
+            Lexiq is a vocabulary and term-memorization study aid. AI-generated definitions may contain errors; review them against your class materials. We do not guarantee any particular SAT, ACT, or other exam score. The Service is
             provided as one of many resources you should use alongside official preparation materials.
           </Block>
 

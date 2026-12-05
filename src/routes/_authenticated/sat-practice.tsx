@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Crown, Loader2, Sparkles, CheckCircle2, XCircle, TrendingDown } from "lucide-react";
+import { ArrowLeft, Loader2, Sparkles, CheckCircle2, XCircle, TrendingDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { usePremium } from "@/lib/premium";
 import { generateAdaptiveSatQuestions } from "@/lib/practice.functions";
 import { getStruggleWords, useGame } from "@/lib/game-store";
 
@@ -20,7 +19,6 @@ interface Question {
 }
 
 function SatPracticePage() {
-  const { isPremium, loading } = usePremium();
   const g = useGame();
   const make = useServerFn(generateAdaptiveSatQuestions);
   const [busy, setBusy] = useState(false);
@@ -34,19 +32,6 @@ function SatPracticePage() {
   useEffect(() => {
     setStruggleCount(getStruggleWords(20).length);
   }, [g.words]);
-
-  if (!loading && !isPremium) {
-    return (
-      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-5 text-center">
-        <Crown className="h-12 w-12 text-gold" />
-        <h1 className="mt-3 font-display text-2xl font-bold text-gradient-primary">Adaptive SAT Practice</h1>
-        <p className="mt-2 text-sm text-muted-foreground">AI builds SAT questions from the words you struggle with most.</p>
-        <Link to="/premium" className="mt-5 rounded-full bg-primary px-5 py-2.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary">
-          Unlock Premium
-        </Link>
-      </main>
-    );
-  }
 
   async function build() {
     const struggle = getStruggleWords(15);
@@ -84,13 +69,11 @@ function SatPracticePage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-5 pt-6 pb-24">
       <div className="flex items-center gap-3">
-        <Link to="/premium" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 ring-1 ring-border">
+        <Link to="/checkpoint" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 ring-1 ring-border">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <h1 className="font-display text-xl font-bold">SAT Practice</h1>
-        <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-gold ring-1 ring-gold/40">
-          <Crown className="h-3 w-3" /> Premium
-        </span>
+
       </div>
 
       {!questions && (

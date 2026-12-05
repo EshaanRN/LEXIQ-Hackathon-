@@ -37,6 +37,10 @@ import { Route as AuthenticatedShopRouteImport } from './routes/_authenticated/s
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as AuthenticatedListsIndexRouteImport } from './routes/_authenticated/lists.index'
+import { Route as AuthenticatedListsDeckIdRouteImport } from './routes/_authenticated/lists.$deckId'
+import { Route as AuthenticatedListsNewRouteImport } from './routes/_authenticated/lists.new'
+import { Route as AuthenticatedListsEditDeckIdRouteImport } from './routes/_authenticated/lists.edit.$deckId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -179,6 +183,28 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedListsIndexRoute = AuthenticatedListsIndexRouteImport.update({
+  id: '/lists/',
+  path: '/lists/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedListsDeckIdRoute =
+  AuthenticatedListsDeckIdRouteImport.update({
+    id: '/lists/$deckId',
+    path: '/lists/$deckId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedListsNewRoute = AuthenticatedListsNewRouteImport.update({
+  id: '/lists/new',
+  path: '/lists/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedListsEditDeckIdRoute =
+  AuthenticatedListsEditDeckIdRouteImport.update({
+    id: '/lists/edit/$deckId',
+    path: '/lists/edit/$deckId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -214,6 +240,10 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/lists/$deckId': typeof AuthenticatedListsDeckIdRoute
+  '/lists/new': typeof AuthenticatedListsNewRoute
+  '/lists/': typeof AuthenticatedListsIndexRoute
+  '/lists/edit/$deckId': typeof AuthenticatedListsEditDeckIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -244,6 +274,10 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/lists/$deckId': typeof AuthenticatedListsDeckIdRoute
+  '/lists/new': typeof AuthenticatedListsNewRoute
+  '/lists': typeof AuthenticatedListsIndexRoute
+  '/lists/edit/$deckId': typeof AuthenticatedListsEditDeckIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -276,6 +310,10 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/_authenticated/lists/$deckId': typeof AuthenticatedListsDeckIdRoute
+  '/_authenticated/lists/new': typeof AuthenticatedListsNewRoute
+  '/_authenticated/lists/': typeof AuthenticatedListsIndexRoute
+  '/_authenticated/lists/edit/$deckId': typeof AuthenticatedListsEditDeckIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -308,6 +346,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/blog/$slug'
     | '/blog/'
+    | '/lists/$deckId'
+    | '/lists/new'
+    | '/lists/'
+    | '/lists/edit/$deckId'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -338,6 +380,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/blog/$slug'
     | '/blog'
+    | '/lists/$deckId'
+    | '/lists/new'
+    | '/lists'
+    | '/lists/edit/$deckId'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -369,6 +415,10 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/blog/$slug'
     | '/blog/'
+    | '/_authenticated/lists/$deckId'
+    | '/_authenticated/lists/new'
+    | '/_authenticated/lists/'
+    | '/_authenticated/lists/edit/$deckId'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -589,6 +639,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/lists/': {
+      id: '/_authenticated/lists/'
+      path: '/lists'
+      fullPath: '/lists/'
+      preLoaderRoute: typeof AuthenticatedListsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lists/$deckId': {
+      id: '/_authenticated/lists/$deckId'
+      path: '/lists/$deckId'
+      fullPath: '/lists/$deckId'
+      preLoaderRoute: typeof AuthenticatedListsDeckIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lists/new': {
+      id: '/_authenticated/lists/new'
+      path: '/lists/new'
+      fullPath: '/lists/new'
+      preLoaderRoute: typeof AuthenticatedListsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lists/edit/$deckId': {
+      id: '/_authenticated/lists/edit/$deckId'
+      path: '/lists/edit/$deckId'
+      fullPath: '/lists/edit/$deckId'
+      preLoaderRoute: typeof AuthenticatedListsEditDeckIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -613,6 +691,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedReferRoute: typeof AuthenticatedReferRoute
   AuthenticatedSatPracticeRoute: typeof AuthenticatedSatPracticeRoute
   AuthenticatedShopRoute: typeof AuthenticatedShopRoute
+  AuthenticatedListsDeckIdRoute: typeof AuthenticatedListsDeckIdRoute
+  AuthenticatedListsNewRoute: typeof AuthenticatedListsNewRoute
+  AuthenticatedListsIndexRoute: typeof AuthenticatedListsIndexRoute
+  AuthenticatedListsEditDeckIdRoute: typeof AuthenticatedListsEditDeckIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -629,6 +711,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedReferRoute: AuthenticatedReferRoute,
   AuthenticatedSatPracticeRoute: AuthenticatedSatPracticeRoute,
   AuthenticatedShopRoute: AuthenticatedShopRoute,
+  AuthenticatedListsDeckIdRoute: AuthenticatedListsDeckIdRoute,
+  AuthenticatedListsNewRoute: AuthenticatedListsNewRoute,
+  AuthenticatedListsIndexRoute: AuthenticatedListsIndexRoute,
+  AuthenticatedListsEditDeckIdRoute: AuthenticatedListsEditDeckIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

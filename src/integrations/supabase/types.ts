@@ -16,20 +16,20 @@ export type Database = {
     Tables: {
       profiles: {
         Row: {
-          avatar: Json
+          avatar: NonNullable<Json>
           checkpoint_interval: number
-          client_state: Json
+          client_state: NonNullable<Json>
           coins: number
           created_at: string
           daily_goal: number
-          equipped: Json
+          equipped: NonNullable<Json>
           exam: string
           id: string
           interests: string[]
           is_premium: boolean
           last_checkpoint_at: string | null
           level: number
-          mastery_scores: Json
+          mastery_scores: NonNullable<Json>
           onboarding_complete: boolean
           owned_items: string[]
           premium_plan: string | null
@@ -45,21 +45,22 @@ export type Database = {
           words_learned_total: number
           xp: number
         }
+        ComputedFields: never
         Insert: {
-          avatar?: Json
+          avatar?: NonNullable<Json>
           checkpoint_interval?: number
-          client_state?: Json
+          client_state?: NonNullable<Json>
           coins?: number
           created_at?: string
           daily_goal?: number
-          equipped?: Json
+          equipped?: NonNullable<Json>
           exam?: string
           id: string
           interests?: string[]
           is_premium?: boolean
           last_checkpoint_at?: string | null
           level?: number
-          mastery_scores?: Json
+          mastery_scores?: NonNullable<Json>
           onboarding_complete?: boolean
           owned_items?: string[]
           premium_plan?: string | null
@@ -76,20 +77,20 @@ export type Database = {
           xp?: number
         }
         Update: {
-          avatar?: Json
+          avatar?: NonNullable<Json>
           checkpoint_interval?: number
-          client_state?: Json
+          client_state?: NonNullable<Json>
           coins?: number
           created_at?: string
           daily_goal?: number
-          equipped?: Json
+          equipped?: NonNullable<Json>
           exam?: string
           id?: string
           interests?: string[]
           is_premium?: boolean
           last_checkpoint_at?: string | null
           level?: number
-          mastery_scores?: Json
+          mastery_scores?: NonNullable<Json>
           onboarding_complete?: boolean
           owned_items?: string[]
           premium_plan?: string | null
@@ -131,6 +132,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string
@@ -163,6 +165,37 @@ export type Database = {
         }
         Relationships: []
       }
+      vocabulary_decks: {
+        Row: {
+          cards: NonNullable<Json>
+          created_at: string
+          id: string
+          progress: NonNullable<Json>
+          source_name: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cards?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          progress?: NonNullable<Json>
+          source_name?: string
+          title: string
+          user_id?: string
+        }
+        Update: {
+          cards?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          progress?: NonNullable<Json>
+          source_name?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -172,10 +205,17 @@ export type Database = {
         Args: { p_code: string; p_user: string }
         Returns: Json
       }
-      generate_referral_code: { Args: never; Returns: string }
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
+      }
+      rate_vocabulary_card: {
+        Args: { card_id: string; deck_id: string; rating: string }
+        Returns: undefined
       }
     }
     Enums: {

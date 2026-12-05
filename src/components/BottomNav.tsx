@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Layers, ShoppingBag, Target, BarChart3, History, User, MessageCircle } from "lucide-react";
+import { Layers, Library, Target, BarChart3, User, MessageCircle } from "lucide-react";
 import owlAsset from "@/assets/lexiq-owl-transparent.png.asset.json";
 
 const owl = owlAsset.url;
 
 export function BottomNav() {
   const isTransitioning = useRouterState({ select: (s) => s.isLoading });
-  const onCoach = useRouterState({ select: (s) => s.location.pathname.startsWith("/coach") });
+  const onCoach = useRouterState({ select: (s) => s.location.pathname.startsWith("/coach") || s.location.pathname.startsWith("/lists") });
 
   return (
     <>
@@ -27,11 +27,10 @@ export function BottomNav() {
       )}
       <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-2xl border-t border-border bg-background/85 px-2 py-2 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <div className="flex items-center justify-around">
-          <NavLink to="/app" icon={<Layers className="h-5 w-5" />} label="Swipe" disabled={isTransitioning} />
+          <NavLink to="/lists" icon={<Library className="h-5 w-5" />} label="Lists" disabled={isTransitioning} />
+          <NavLink to="/app" icon={<Layers className="h-5 w-5" />} label="Words" disabled={isTransitioning} />
           <NavLink to="/checkpoint" icon={<Target className="h-5 w-5" />} label="Test" disabled={isTransitioning} />
-          <NavLink to="/history" icon={<History className="h-5 w-5" />} label="History" disabled={isTransitioning} />
           <NavLink to="/dashboard" icon={<BarChart3 className="h-5 w-5" />} label="Stats" disabled={isTransitioning} />
-          <NavLink to="/shop" icon={<ShoppingBag className="h-5 w-5" />} label="Shop" disabled={isTransitioning} />
           <NavLink to="/avatar" icon={<User className="h-5 w-5" />} label="Profile" disabled={isTransitioning} />
         </div>
       </nav>

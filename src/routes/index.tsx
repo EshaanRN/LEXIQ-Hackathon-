@@ -6,23 +6,24 @@ import { LandingPage } from "@/components/landing/LandingPage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lexiq | SAT & ACT Vocabulary Learning App" },
+      { title: "LEXIQ | Vocabulary & Class Flashcards" },
       {
         name: "description",
         content:
-          "Lexiq helps students master SAT and ACT vocabulary using smart flashcards, memory tools, and personalized learning designed to improve test scores.",
+          "Create vocabulary flashcards from your class documents. Study definitions, examples, and built-in SAT and ACT collections with LEXIQ.",
       },
       {
         property: "og:title",
-        content: "LearnLexiq — AI-Powered SAT Vocabulary Learning",
+        content: "LEXIQ — Vocabulary & Class Flashcards",
       },
       {
         property: "og:description",
         content:
-          "Master SAT and ACT vocabulary through interactive swiping. Personalized learning, progress tracking, and AI-powered checkpoints.",
+          "Your own class lists, memorable examples, and built-in SAT and ACT vocabulary — all free, without ads.",
       },
       { property: "og:url", content: "https://learnlexiq.com/" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/" }],
     scripts: [
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/")({
           name: "LearnLexiq",
           url: "https://learnlexiq.com",
           description:
-            "AI-powered SAT and ACT vocabulary learning through interactive swiping.",
+            "Vocabulary and term memorization with document-imported class flashcards.",
           publisher: {
             "@type": "Organization",
             name: "LearnLexiq",
@@ -70,7 +71,7 @@ function HomePage() {
       // Dynamic import avoids SSR issues with browser-only Supabase client
       const { supabase } = await import("@/integrations/supabase/client");
 
-      function go(dest: "/welcome" | "/app" | "/onboarding") {
+      function go(dest: "/welcome" | "/lists" | "/onboarding") {
         if (cancelled || navigatedRef.current) return;
         navigatedRef.current = true;
         navigate({ to: dest, replace: true });
@@ -98,7 +99,7 @@ function HomePage() {
           ),
         ]);
         const profile = (result as { data: { onboarding_complete?: boolean } | null }).data;
-        const dest = profile?.onboarding_complete ? "/app" : "/onboarding";
+        const dest = profile?.onboarding_complete ? "/lists" : "/onboarding";
         go(dest);
       } catch {
         go("/onboarding");

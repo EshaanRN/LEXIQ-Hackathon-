@@ -6,7 +6,7 @@ export const Route = createFileRoute("/cookies")({
   head: () => ({
     meta: [
       { title: "Cookie Policy · Lexiq" },
-      { name: "description", content: "How Lexiq uses cookies and local browser storage for sign-in, preferences, security, and (optionally) analytics and ads." },
+      { name: "description", content: "How Lexiq uses cookies and local browser storage for sign-in, preferences, security, with no advertising cookies." },
       { property: "og:title", content: "Cookie Policy · Lexiq" },
       { property: "og:url", content: "https://learnlexiq.com/cookies" },
     ],
@@ -23,7 +23,7 @@ function CookiesPage() {
           ← Back
         </button>
         <h1 className="mt-4 font-display text-3xl font-bold">Cookie Policy</h1>
-        <p className="mt-2 text-sm text-white/60">Last updated: June 19, 2026</p>
+        <p className="mt-2 text-sm text-white/60">Last updated: December 5, 2026</p>
 
         <section className="mt-8 space-y-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-white/80">
           <Block title="What cookies are">
@@ -32,17 +32,15 @@ function CookiesPage() {
           </Block>
 
           <Block title="Cookies we use">
-            <Row name="Strictly necessary" purpose="Keeps you signed in (Supabase session), remembers your in-app preferences (theme, daily goal, learning progress), and protects against abuse. The Service cannot function without these." consent="Always on" />
-            <Row name="Functional" purpose="Remembers minor UI state such as the splash being shown and your active-time counter for the ad cadence." consent="Always on" />
-            <Row name="Analytics (future)" purpose="Aggregated usage data to improve the Service. Not enabled today; if added we will request consent first where required." consent="Opt-in (EEA/UK)" />
-            <Row name="Advertising (future)" purpose="If we partner with an ad network, that network may set its own cookies. You will see a consent banner where required, and Premium users see no ads at all." consent="Opt-in (EEA/UK)" />
+            <Row name="Strictly necessary" purpose="Keeps you signed in, remembers your in-app preferences (theme, daily goal, learning progress), and protects against abuse. The Service cannot function without these." consent="Always on" />
+            <Row name="Functional" purpose="Remembers minor UI state such as the splash being shown." consent="Always on" />
+            <p className="mt-3">No advertising or optional analytics cookies are used.</p>
           </Block>
 
           <Block title="Your consent">
-            The first time you visit, a banner asks whether you allow optional analytics and advertising
-            cookies. Nothing optional loads until you say yes, and rejecting them keeps every learning
-            feature working. You can change or withdraw consent at any time with the button below,
-            from <strong className="text-white">Cookie settings</strong> in your profile, or in the home page footer.
+            LEXIQ uses necessary storage only. Advertising and optional analytics are disabled for
+            everyone, including visitors who previously accepted advertising cookies. You can review
+            these settings below, in your profile, or in the home page footer.
             <div className="mt-3">
               <button
                 type="button"
@@ -56,8 +54,7 @@ function CookiesPage() {
 
           <Block title="Managing cookies">
             You can clear cookies and local storage at any time from your browser settings. Disabling strictly-necessary
-            cookies will sign you out and prevent the Service from saving your progress. To opt out of Google's ads
-            personalization across the web, visit <a className="underline" href="https://adssettings.google.com" target="_blank" rel="noreferrer">adssettings.google.com</a>.
+            cookies will sign you out and prevent the Service from saving your progress. 
           </Block>
 
           <Block title="Do Not Track">

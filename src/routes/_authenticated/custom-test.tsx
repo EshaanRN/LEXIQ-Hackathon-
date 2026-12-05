@@ -1,8 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Crown, Loader2, Sparkles, CheckCircle2, XCircle, Search, X, Plus } from "lucide-react";
+import { ArrowLeft, Loader2, Sparkles, CheckCircle2, XCircle, Search, X, Plus } from "lucide-react";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { usePremium } from "@/lib/premium";
 import { generateCustomQuiz } from "@/lib/practice.functions";
 import { VOCAB, type VocabWord } from "@/data/vocab";
 
@@ -22,7 +21,6 @@ interface Question {
 const MAX_WORDS = 25;
 
 function CustomTestPage() {
-  const { isPremium, loading } = usePremium();
   const navigate = useNavigate();
   const make = useServerFn(generateCustomQuiz);
 
@@ -39,9 +37,6 @@ function CustomTestPage() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
 
-  if (!loading && !isPremium) {
-    return <PremiumGate title="Custom Tests" />;
-  }
 
   const totalCount = picked.length + customWords.length;
 
@@ -110,13 +105,11 @@ function CustomTestPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-5 pt-6 pb-24">
       <div className="flex items-center gap-3">
-        <Link to="/premium" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 ring-1 ring-border">
+        <Link to="/checkpoint" aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 ring-1 ring-border">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <h1 className="font-display text-xl font-bold">Custom Test</h1>
-        <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-gold ring-1 ring-gold/40">
-          <Crown className="h-3 w-3" /> Premium
-        </span>
+
       </div>
 
       {!questions && (
@@ -276,10 +269,10 @@ function CustomTestPage() {
             New Test
           </button>
           <button
-            onClick={() => navigate({ to: "/premium" })}
+            onClick={() => navigate({ to: "/checkpoint" })}
             className="w-full rounded-full bg-surface-2 py-3 font-display text-sm font-bold uppercase tracking-widest ring-1 ring-border"
           >
-            Back to Premium
+            Back to Tests
           </button>
         </div>
       )}
@@ -379,21 +372,5 @@ function WordPicker({
         </div>
       )}
     </div>
-  );
-}
-
-function PremiumGate({ title }: { title: string }) {
-  return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center px-5 text-center">
-      <Crown className="h-12 w-12 text-gold" />
-      <h1 className="mt-3 font-display text-2xl font-bold text-gradient-primary">{title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">This feature is included with Lexiq Premium.</p>
-      <Link
-        to="/premium"
-        className="mt-5 rounded-full bg-primary px-5 py-2.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary"
-      >
-        Unlock Premium
-      </Link>
-    </main>
   );
 }

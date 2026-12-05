@@ -14,7 +14,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { applyProfile, clearState, loadStateForUser } from "@/lib/game-store";
-import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { CookieConsent } from "@/components/CookieConsent";
 
 function NotFoundComponent() {
@@ -77,25 +76,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const ADSENSE_CLIENT = "ca-pub-2551071845015039";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Lexiq | SAT & ACT Vocabulary Learning App" },
-      { name: "description", content: "Lexiq helps students master SAT and ACT vocabulary using smart flashcards, memory tools, and personalized learning designed to improve test scores." },
+      { title: "LEXIQ | Vocabulary & Class Flashcards" },
+      { name: "description", content: "Create your own vocabulary and class flashcard lists, with built-in SAT and ACT collections." },
       { name: "theme-color", content: "#000000" },
       { name: "google-site-verification", content: "C27DsJKIfRUqq1__dKiX434nkLMTf6r1BnhRRpbcO9A" },
-      ...(ADSENSE_CLIENT ? [{ name: "google-adsense-account", content: ADSENSE_CLIENT }] : []),
       { property: "og:site_name", content: "Lexiq" },
-      { property: "og:title", content: "Lexiq | SAT & ACT Vocabulary Learning App" },
-      { property: "og:description", content: "Lexiq helps students master SAT and ACT vocabulary using smart flashcards, memory tools, and personalized learning designed to improve test scores." },
+      { property: "og:title", content: "LEXIQ | Vocabulary & Class Flashcards" },
+      { property: "og:description", content: "Create your own vocabulary and class flashcard lists, with built-in SAT and ACT collections." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Lexiq | SAT & ACT Vocabulary Learning App" },
-      { name: "twitter:description", content: "Lexiq helps students master SAT and ACT vocabulary using smart flashcards, memory tools, and personalized learning designed to improve test scores." },
+      { name: "twitter:title", content: "LEXIQ | Vocabulary & Class Flashcards" },
+      { name: "twitter:description", content: "Create your own vocabulary and class flashcard lists, with built-in SAT and ACT collections." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -108,8 +105,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Fonts are self-hosted via @fontsource (imported in src/styles.css) — no Google Fonts round-trip.
     ],
     scripts: [
-      // The ad script is injected only after the visitor accepts advertising
-      // cookies (see src/components/CookieConsent.tsx).
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -127,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Lexiq",
           url: "https://learnlexiq.com",
           logo: "https://learnlexiq.com/favicon.ico",
-          description: "Lexiq turns SAT and ACT vocabulary into an addictive swipe game so students learn high-frequency words faster.",
+          description: "LEXIQ helps students remember vocabulary and class terms with flashcards.",
         }),
       },
     ],
@@ -157,7 +152,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthBridge />
-      <PaymentTestModeBanner />
       <Outlet />
       <CookieConsent />
     </QueryClientProvider>
@@ -199,7 +193,8 @@ function AuthBridge() {
         clearState();
       }
       router.invalidate();
-      if (event !== "SIGNED_OUT") qc.invalidateQueries();
+      if (event === "SIGNED_OUT") qc.clear();
+      else qc.invalidateQueries();
     });
     return () => {
       cancelled = true;

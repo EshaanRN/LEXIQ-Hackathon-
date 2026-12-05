@@ -24,7 +24,7 @@ function PrivacyPage() {
           ← Back
         </button>
         <h1 className="mt-4 font-display text-3xl font-bold">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-white/60">Last updated: June 19, 2026</p>
+        <p className="mt-2 text-sm text-white/60">Last updated: December 5, 2026</p>
 
         <section className="mt-8 space-y-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-white/80">
           <Block title="1. Who we are">
@@ -53,6 +53,11 @@ function PrivacyPage() {
             Username, avatar selection, equipped items, exam target (SAT or ACT), daily goals, words learned, mastery
             scores, streaks, XP, coins, owned items, checkpoint results, speaking-mode transcripts and scores, and
             review flags.
+            <strong className="mt-3 block text-white">Class documents and flashcards.</strong>
+            When you choose a document to import, we read its text in your browser and send that text
+            to our AI provider to create study cards. We do not store the original document. The card
+            definitions, examples, list title, source filename, and study choices you save are kept in
+            your account. Do not upload documents containing sensitive personal information.
             <strong className="mt-3 block text-white">Device and usage data.</strong>
             IP address, browser type, device model, operating system, referring URLs, pages viewed, and crash diagnostics
             collected automatically for security and reliability.
@@ -66,7 +71,7 @@ function PrivacyPage() {
               <li><strong>Microphone</strong> — used only while you are in Speaking Mode on a checkpoint, to capture your pronunciation of the target word. Required if you want speaking practice; optional otherwise.</li>
               <li><strong>Audio output (speaker)</strong> — used to play AI-generated pronunciations of vocabulary words. No permission prompt is needed.</li>
               <li><strong>Local storage / cookies</strong> — used to keep you signed in, cache offline progress, and remember your preferences. See the <a className="underline" href="/cookies">Cookie Policy</a>.</li>
-              <li><strong>Notifications, camera, location, contacts, files</strong> — Lexiq does <em>not</em> request these. If your browser ever prompts you for them while using Lexiq, deny the request and contact <a className="underline" href="mailto:support@learnlexiq.com">support@learnlexiq.com</a>.</li>
+              <li><strong>Files</strong> — only a document you explicitly choose for a flashcard import is read. <strong>Notifications</strong> — optional checkpoint reminders. We do not request camera, location, or contacts access.</li>
             </ul>
             You can revoke any browser permission at any time from your browser's site settings without losing your account.
           </Block>
@@ -94,17 +99,16 @@ function PrivacyPage() {
             We share data with the following categories of service providers strictly to operate the Service:
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li><strong>Hosting & database:</strong> managed cloud infrastructure (edge hosting, managed Postgres, and managed authentication).</li>
-              <li><strong>AI pronunciation:</strong> our AI gateway, routing to OpenAI for text-to-speech.</li>
+              <li><strong>AI study content:</strong> our AI provider processes extracted class-document text, vocabulary requests, and pronunciation requests to generate study content.</li>
               <li><strong>Identity:</strong> Google (for Google Sign-In).</li>
               <li>
                 <strong>Payments and Merchant of Record:</strong>{" "}
                 <a className="underline" href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener noreferrer">Paddle.com</a>{" "}
-                processes all payments, subscription management, invoicing, and sales-tax compliance for Lexiq Premium.
-                When you check out, Paddle acts as data controller for billing data (name, billing address, payment
-                method, transaction history) under their own privacy notice. We receive limited information from Paddle
-                (a customer ID, subscription status, plan, and renewal dates) to grant you access to Premium features.
+                handles historical subscriptions, cancellation, and billing records under its own privacy notice.
+                No new premium subscriptions are offered. We retain limited prior purchase information
+                for cancellation, refund support, and legal obligations.
               </li>
-              <li><strong>Advertising:</strong> the free tier may show ads from ad networks that set their own cookies and process limited data (device type, coarse location) under their own privacy policies. See our <a className="underline" href="/cookies">Cookie Policy</a>.</li>
+              <li><strong>Advertising:</strong> no ads or advertising scripts are loaded.</li>
             </ul>
           </Block>
 
