@@ -8,7 +8,9 @@ export const Route = createFileRoute("/refund")({
       { title: "Refund Policy · Lexiq" },
       { name: "description", content: "Lexiq 30-day money-back guarantee. Request a refund via Paddle, our Merchant of Record." },
       { property: "og:title", content: "Refund Policy · Lexiq" },
-      { property: "og:description", content: "30-day money-back guarantee on Lexiq Premium subscriptions." },
+      { property: "og:description", content: "Refunds and cancellation for previous LEXIQ purchases." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/refund" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/refund" }],
@@ -24,7 +26,7 @@ function RefundPage() {
           ← Back
         </button>
         <h1 className="mt-4 font-display text-3xl font-bold">Refund Policy</h1>
-        <p className="mt-2 text-sm text-white/60">Last updated: June 19, 2026</p>
+        <p className="mt-2 text-sm text-white/60">Last updated: December 5, 2026</p>
         <p className="mt-2 text-xs text-white/60">
           See also: <Link to="/terms" className="underline">Terms</Link> ·{" "}
           <Link to="/privacy" className="underline">Privacy</Link>
@@ -34,7 +36,7 @@ function RefundPage() {
           <div>
             <h2 className="font-display text-lg font-semibold text-white">30-day money-back guarantee</h2>
             <p className="mt-2">
-              We want you to be confident in Lexiq Premium. If you are not satisfied with your purchase,
+              LEXIQ study tools are now free and no new subscriptions are offered. For a previous purchase,
               you can request a full refund within <strong>30 days</strong> of your order date — no
               questions asked.
             </p>
@@ -70,9 +72,9 @@ function RefundPage() {
           <div>
             <h2 className="font-display text-lg font-semibold text-white">Subscription cancellation</h2>
             <p className="mt-2">
-              You can cancel your subscription at any time from the Billing screen inside the app. After
-              cancellation, your Premium access remains active until the end of your current billing
-              period. You will not be charged again.
+              You can cancel a previous subscription from “Manage previous purchases” in your profile.
+              Removing paid features does not automatically cancel recurring payments. After cancellation,
+              you will not be charged again; free study tools remain available.
             </p>
           </div>
 

@@ -32,7 +32,7 @@ export const generateDeckCards = createServerFn({ method: "POST" })
       for await (const event of stream) {
         if (event.type === "response.output_text.delta") text += event.delta;
         if (event.type === "response.refusal.delta") throw new Error("This document could not be turned into study cards. Try a vocabulary list or class notes.");
-        if (event.type === "response.failed" || event.type === "response.incomplete") throw new Error("Card generation did not finish. Your document is still here; try a shorter section.");
+        if (event.type === "response.incomplete" || (event.type === "response.completed" && event.response.status !== "completed")) throw new Error("Card generation did not finish. Your document is still here; try a shorter section.");
       }
     } catch (error) {
       if (error instanceof GatewayError) {
@@ -50,7 +50,19 @@ export const saveDeck = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid().optional(), title: ImportSchema.shape.title, sourceName: z.string().max(255), cards: CardsSchema }).parse(input))
   .handler(async ({ data, context }) => {
-    const payload = { title: data.title, source_name: data.sourceName, cards: data.cards, user_id: context.userId };
+    let progress = {};
+    if (data.id) {
+      const { data: existing, error } = await context.supabase.from("vocabulary_decks").select("cards,progress").eq("id", data.id).eq("user_id", context.userId).single();
+      if (error || !existing) throw new Error("This list could not be found.");
+      const oldCards = CardsSchema.parse(existing.cards);
+      const oldProgress = ProgressSchema.parse(existing.progress);
+      progress = Object.fromEntries(Object.entries(oldProgress).filter(([id]) => {
+        const before = oldCards.find(card => card.id === id);
+        const after = data.cards.find(card => card.id === id);
+        return before && after && before.term === after.term && before.definition === after.definition;
+      }));
+    }
+    const payload = { title: data.title, source_name: data.sourceName, cards: data.cards, user_id: context.userId, ...(data.id ? { progress } : {}) };
     const query = data.id
       ? context.supabase.from("vocabulary_decks").update(payload).eq("id", data.id).eq("user_id", context.userId)
       : context.supabase.from("vocabulary_decks").insert(payload);

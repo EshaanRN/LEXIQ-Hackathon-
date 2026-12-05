@@ -7,6 +7,11 @@ import { getStruggleWords, useGame } from "@/lib/game-store";
 
 export const Route = createFileRoute("/_authenticated/sat-practice")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Adaptive SAT practice · LEXIQ" }, { name: "description", content: "Practice SAT vocabulary in context using words you are learning." },
+    { property: "og:title", content: "Adaptive SAT practice · LEXIQ" }, { property: "og:description", content: "Practice SAT vocabulary in context using words you are learning." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: SatPracticePage,
 });
 

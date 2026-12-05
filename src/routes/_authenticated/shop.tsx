@@ -8,6 +8,11 @@ import { getShopItems, type ShopItem } from "@/lib/avatar";
 
 export const Route = createFileRoute("/_authenticated/shop")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Avatar rewards · LEXIQ" }, { name: "description", content: "Use earned study coins to personalize your LEXIQ avatar." },
+    { property: "og:title", content: "Avatar rewards · LEXIQ" }, { property: "og:description", content: "Use earned study coins to personalize your LEXIQ avatar." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Shop,
 });
 

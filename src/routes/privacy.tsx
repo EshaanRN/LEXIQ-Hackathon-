@@ -9,6 +9,8 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How Lexiq collects, uses, stores, and protects your data — including Google Sign-In, learning progress, cookies, and account deletion." },
       { property: "og:title", content: "Privacy Policy · Lexiq" },
       { property: "og:description", content: "How Lexiq handles your data and privacy." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/privacy" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/privacy" }],

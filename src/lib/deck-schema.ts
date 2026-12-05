@@ -11,7 +11,7 @@ export const CardSchema = z.object({
   partOfSpeech: z.string().max(80),
 });
 export type StudyCard = z.infer<typeof CardSchema>;
-export const CardsSchema = z.array(CardSchema).min(1).max(100);
+export const CardsSchema = z.array(CardSchema).min(1).max(100).refine(cards => new Set(cards.map(card => card.id)).size === cards.length, "Card ids must be unique.");
 export const ImportSchema = z.object({
   title: z.string().trim().min(1).max(100),
   text: z.string().trim().min(2).max(60000),

@@ -29,12 +29,12 @@ export const Route = createFileRoute("/_authenticated/coach")({
       {
         name: "description",
         content:
-          "Chat with Nox, the LEXIQ vocabulary coach, to clear up confusing SAT and ACT words, roots, and answer choices.",
+          "Chat with Nox, the LEXIQ vocabulary coach, to clear up vocabulary and class terms, with examples and memory tips.",
       },
       { property: "og:title", content: "Ask Nox — LEXIQ vocabulary coach" },
       {
         property: "og:description",
-        content: "Get instant, friendly explanations for any SAT or ACT word you're stuck on.",
+        content: "Get friendly explanations for vocabulary and class terms you're stuck on.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

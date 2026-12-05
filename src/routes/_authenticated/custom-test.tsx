@@ -7,6 +7,11 @@ import { VOCAB, type VocabWord } from "@/data/vocab";
 
 export const Route = createFileRoute("/_authenticated/custom-test")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Custom vocabulary test · LEXIQ" }, { name: "description", content: "Create a free vocabulary quiz from words you choose." },
+    { property: "og:title", content: "Custom vocabulary test · LEXIQ" }, { property: "og:description", content: "Create a free vocabulary quiz from words you choose." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: CustomTestPage,
 });
 

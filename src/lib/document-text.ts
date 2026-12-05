@@ -13,7 +13,8 @@ export async function extractDocumentText(file: File): Promise<string> {
     const pdfjs = await import("pdfjs-dist");
     const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
     pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-    const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+    const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+    const pdf = await task.promise;
     try {
       if (pdf.numPages > 50) throw new Error("Choose a PDF with 50 pages or fewer.");
       const pages: string[] = [];
@@ -23,7 +24,7 @@ export async function extractDocumentText(file: File): Promise<string> {
         pages.push(content.items.map((item) => "str" in item ? item.str + (item.hasEOL ? "\n" : " ") : "").join(""));
       }
       text = pages.join("\n\n");
-    } finally { await pdf.destroy(); }
+    } finally { await task.destroy(); }
   } else {
     throw new Error("Choose a PDF, Word (.docx), TXT, Markdown, or CSV document.");
   }

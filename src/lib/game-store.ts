@@ -72,13 +72,13 @@ const RANKS = [
   { name: "Word Rookie", min: 0 },
   { name: "Context Climber", min: 150 },
   { name: "Vocabulary Scout", min: 400 },
-  { name: "SAT Scholar", min: 900 },
+  { name: "Word Scholar", min: 900 },
   { name: "Reading Analyst", min: 1800 },
   { name: "Language Strategist", min: 3200 },
   { name: "Evidence Commander", min: 5000 },
-  { name: "College Board Crusher", min: 8000 },
+  { name: "Vocabulary Champion", min: 8000 },
   { name: "Lexicon Master", min: 12000 },
-  { name: "SAT Legend", min: 18000 },
+  { name: "Lexicon Legend", min: 18000 },
 ];
 
 const MASTERY_ORDER: Mastery[] = ["unknown", "learning", "practicing", "familiar", "mastered"];

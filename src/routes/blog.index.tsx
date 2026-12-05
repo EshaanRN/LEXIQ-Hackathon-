@@ -18,6 +18,7 @@ export const Route = createFileRoute("/blog/")({
           "Insights, study strategies, and SAT vocabulary tips from the Lexiq team.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/blog" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/blog" }],

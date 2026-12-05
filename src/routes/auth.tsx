@@ -12,9 +12,11 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign In · Lexiq" },
-      { name: "description", content: "Sign in or create a free Lexiq account to start mastering SAT and ACT vocabulary with the swipe game." },
+      { name: "description", content: "Sign in or create a free Lexiq account to create class flashcards and study vocabulary." },
       { property: "og:title", content: "Sign In · Lexiq" },
-      { property: "og:description", content: "Sign in or create a free Lexiq account to start mastering SAT and ACT vocabulary." },
+      { property: "og:description", content: "Sign in or create a free Lexiq account to save your own vocabulary and class lists." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/auth" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/auth" }],

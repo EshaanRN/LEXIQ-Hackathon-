@@ -21,6 +21,11 @@ const owlMascot = owlAsset.url;
 
 export const Route = createFileRoute("/_authenticated/checkpoint")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Vocabulary checkpoint · LEXIQ" }, { name: "description", content: "Test vocabulary recall with typing or speaking checkpoints." },
+    { property: "og:title", content: "Vocabulary checkpoint · LEXIQ" }, { property: "og:description", content: "Test vocabulary recall with typing or speaking checkpoints." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: CheckpointPage,
 });
 

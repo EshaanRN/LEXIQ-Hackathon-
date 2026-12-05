@@ -9,6 +9,8 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "Lexiq Terms of Service: accounts, acceptable use, class document imports, intellectual property, disclaimers, and limitation of liability." },
       { property: "og:title", content: "Terms of Service · Lexiq" },
       { property: "og:description", content: "The agreement between you and Lexiq when you use our vocabulary and term-memorization app." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/terms" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/terms" }],

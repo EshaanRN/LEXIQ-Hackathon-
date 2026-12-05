@@ -23,24 +23,24 @@ export const generateCustomWord = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
   .handler(async ({ data }) => {
-    const key = process.env.LOVABLE_API_KEY;
+    const key = process.env['LOVABLE_API_KEY'];
     if (!key) throw new Error("Missing LOVABLE_API_KEY");
     const gateway = createLovableAiGatewayProvider(key);
 
     const target = data.word.trim().toLowerCase();
 
-    const sys = `You are an SAT/ACT vocabulary expert. For a target word, produce a complete study card:
+    const sys = `You are a vocabulary and class-term study expert. For a target word, produce a complete study card:
 - word: correctly capitalized dictionary form
 - partOfSpeech: one of noun, verb, adjective, adverb (pick the most common form)
 - difficulty: easy | medium | hard relative to a high schooler
 - definition: one clear sentence, dictionary-quality
 - studentDefinition: casual, friendly phrasing under 15 words
-- satContext: one SAT/ACT-style academic sentence using the word
-- root: the primary Latin/Greek root (short)
+- satContext: one academic or subject-relevant sentence using the term
+- root: a genuine primary Latin/Greek root if known, otherwise an empty string
 - rootMeaning: format "root=meaning"
 - example: one memorable everyday example sentence
 - synonyms: exactly 3 concise synonyms
-Return strict JSON matching the schema. If the input is not a real English word, still make your best guess.`;
+Return strict JSON matching the schema. For technical and multiword terms, use the established subject meaning. Never fabricate meanings or etymology.`;
 
     const { object } = await generateObject({
       model: gateway("google/gemini-3-flash-preview"),

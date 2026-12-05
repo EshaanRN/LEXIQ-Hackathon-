@@ -17,6 +17,8 @@ export const Route = createFileRoute("/trust")({
         content:
           "How Lexiq handles security, privacy, and data — maintained by the Lexiq team.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: "https://learnlexiq.com/trust" },
     ],
     links: [{ rel: "canonical", href: "https://learnlexiq.com/trust" }],

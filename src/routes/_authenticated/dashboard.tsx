@@ -8,6 +8,11 @@ import { VOCAB } from "@/data/vocab";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Study progress · LEXIQ" }, { name: "description", content: "Track vocabulary learning, mastery, and study habits in LEXIQ." },
+    { property: "og:title", content: "Study progress · LEXIQ" }, { property: "og:description", content: "Track vocabulary learning, mastery, and study habits in LEXIQ." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Dashboard,
 });
 

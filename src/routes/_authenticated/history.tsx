@@ -8,6 +8,11 @@ import type { VocabWord } from "@/data/vocab";
 
 export const Route = createFileRoute("/_authenticated/history")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Word history · LEXIQ" }, { name: "description", content: "Review words you have studied and choose vocabulary to revisit." },
+    { property: "og:title", content: "Word history · LEXIQ" }, { property: "og:description", content: "Review words you have studied and choose vocabulary to revisit." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: HistoryPage,
 });
 

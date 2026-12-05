@@ -85,9 +85,12 @@ export const updateProfilePreferences = createServerFn({ method: "POST" })
       throw profileError ?? new Error("Profile not found.");
     }
 
+    const storedAvatar = profile.equipped;
     const nextAvatar = data.avatar
       ? sanitizeEquippedAvatar(data.avatar, profile.owned_items ?? [])
-      : (profile.equipped as AvatarConfig | null) ?? defaultAvatar();
+      : storedAvatar && typeof storedAvatar === "object" && !Array.isArray(storedAvatar)
+        ? sanitizeEquippedAvatar(storedAvatar, profile.owned_items ?? [])
+        : defaultAvatar();
 
     const nextExam = data.exam ?? profile.exam;
     const nextCheckpointInterval = data.checkpointInterval ?? profile.checkpoint_interval;

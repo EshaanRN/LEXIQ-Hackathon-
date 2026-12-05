@@ -11,6 +11,11 @@ import { ExamProgressStrip } from "@/components/ExamProgressStrip";
 
 export const Route = createFileRoute("/_authenticated/avatar")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Your profile · LEXIQ" }, { name: "description", content: "Manage your LEXIQ profile, avatar, and study preferences." },
+    { property: "og:title", content: "Your profile · LEXIQ" }, { property: "og:description", content: "Manage your LEXIQ profile, avatar, and study preferences." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: AvatarPage,
 });
 

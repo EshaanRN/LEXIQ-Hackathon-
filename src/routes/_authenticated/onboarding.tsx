@@ -24,6 +24,11 @@ import { applyProfile, loadStateForUser, markKnown, RANKS } from "@/lib/game-sto
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   ssr: false,
+  head: () => ({ meta: [
+    { title: "Set up your study profile · LEXIQ" }, { name: "description", content: "Create your LEXIQ profile for class flashcards and vocabulary study." },
+    { property: "og:title", content: "Set up your study profile · LEXIQ" }, { property: "og:description", content: "Create your LEXIQ profile for class flashcards and vocabulary study." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Onboarding,
 });
 
@@ -33,11 +38,11 @@ const INTERESTS = [
   "👗 Fashion", "🏛️ History",
 ];
 
-const STEPS = ["Username", "Exam", "Avatar", "Interests", "Placement", "Rank"];
+const STEPS = ["Username", "Study", "Avatar", "Interests", "Placement", "Rank"];
 
 const STEP_MESSAGES: Record<number, string> = {
   0: "First things first — what should the leaderboard call you?",
-  1: "Which exam are we crushing together?",
+  1: "What would you like to remember?",
   2: "Now make yourself look legendary.",
   3: "Tell me what you love — I'll slip it into your example sentences.",
   4: "Quick check! Be honest — no judgment from me. 🦉",
@@ -65,6 +70,7 @@ function Onboarding() {
   const [introLine, setIntroLine] = useState(0);
   const [username, setUsername] = useState("");
   const [exam, setExam] = useState<ExamType>("sat");
+  const [classStudy, setClassStudy] = useState(true);
   const [avatar, setAvatar] = useState<AvatarConfig>(defaultAvatar());
   const [interests, setInterests] = useState<string[]>([]);
   const [quizIdx, setQuizIdx] = useState(0);
@@ -166,19 +172,10 @@ function Onboarding() {
       const w = VOCAB.find((v) => v.id === id);
       if (w) markKnown(w);
     }
-    // Claim a pending referral, if any. Best-effort; never block sign-in.
-    try {
-      const pending = typeof window !== "undefined" ? localStorage.getItem("lexiq:pending-ref") : null;
-      if (pending) {
-        const { claimReferral } = await import("@/lib/referral.functions");
-        await claimReferral({ data: { code: pending } }).catch(() => null);
-        localStorage.removeItem("lexiq:pending-ref");
-      }
-    } catch { /* noop */ }
     try {
       if (typeof window !== "undefined") localStorage.setItem("lexiq:show-tutorial", "1");
     } catch { /* noop */ }
-    navigate({ to: "/app", replace: true });
+    navigate({ to: "/lists", replace: true });
   }
 
 
@@ -301,17 +298,12 @@ function Onboarding() {
 
           {step === 1 && (
             <>
-              <h1 className="font-display text-3xl font-bold">Which exam are you studying for?</h1>
-              <p className="mt-1 text-sm text-muted-foreground">This shapes every word we show you. Change it anytime.</p>
+              <h1 className="font-display text-3xl font-bold">What are you learning?</h1>
+              <p className="mt-1 text-sm text-muted-foreground">Start with your class lists or a built-in vocabulary collection.</p>
               <div className="mt-6 space-y-3">
-                <ExamCard id="sat" active={exam === "sat"} onClick={() => setExam("sat")} title="SAT" desc="College Board vocab, evidence words, transition cues, academic language." />
-                <ExamCard id="act" active={exam === "act"} onClick={() => setExam("act")} title="ACT" desc="Reading, Science, English-section vocab and context clues." />
-                <ExamCard id="gre" active={exam === "gre"} onClick={() => setExam("gre")} title="GRE" desc="Advanced academic vocab — nuance, tone, and register." />
-                <ExamCard id="lsat" active={exam === "lsat"} onClick={() => setExam("lsat")} title="LSAT" desc="Legal terminology and the language of logical reasoning." />
-                <ExamCard id="mcat" active={exam === "mcat"} onClick={() => setExam("mcat")} title="MCAT" desc="Bio, biochem, chem, and psych/soc terminology." />
-                <ExamCard id="toefl" active={exam === "toefl"} onClick={() => setExam("toefl")} title="TOEFL" desc="Academic English for university-level lectures and passages." />
-                <ExamCard id="ielts" active={exam === "ielts"} onClick={() => setExam("ielts")} title="IELTS" desc="Band 7–9 Task 2 vocabulary and formal alternatives." />
-                <ExamCard id="both" active={exam === "both"} onClick={() => setExam("both")} title="Mixed" desc="All exams pooled together — great for exploration." />
+                <ExamCard id="class" active={classStudy} onClick={() => setClassStudy(true)} title="My class flashcards" desc="Import your notes and create your own term lists." />
+                <ExamCard id="sat" active={!classStudy && exam === "sat"} onClick={() => { setClassStudy(false); setExam("sat"); }} title="SAT vocabulary" desc="Built-in academic vocabulary and words in context." />
+                <ExamCard id="act" active={!classStudy && exam === "act"} onClick={() => { setClassStudy(false); setExam("act"); }} title="ACT vocabulary" desc="Built-in reading, science, and English vocabulary." />
               </div>
               <NextBtn onClick={() => setStep(2)} label="Continue" />
             </>
@@ -336,7 +328,7 @@ function Onboarding() {
                   );
                 })}
               </div>
-              <NextBtn disabled={interests.length < 2} onClick={() => setStep(4)} label="Continue" />
+              <NextBtn disabled={interests.length < 2} onClick={() => setStep(classStudy ? 5 : 4)} label="Continue" />
             </>
           )}
 
@@ -374,10 +366,10 @@ function Onboarding() {
               <Avatar equipped={avatar} size={140} />
               <p className="mt-6 text-[10px] uppercase tracking-widest text-muted-foreground">Starting rank</p>
               <h1 className="mt-2 font-display text-4xl font-bold text-gradient-primary">{rankFromScore(correct)}</h1>
-              <p className="mt-4 text-sm text-muted-foreground">You knew {correct} of {quizWords.length}. Let's start mastering the rest.</p>
+              <p className="mt-4 text-sm text-muted-foreground">{classStudy ? "Your class flashcards are waiting. Bring your first set of terms!" : `You knew ${correct} of ${quizWords.length}. Let’s keep learning.`}</p>
               <button onClick={finish} disabled={saving}
                 className="mt-10 w-full rounded-full bg-primary py-4 font-display text-base font-bold uppercase tracking-widest text-primary-foreground glow-primary disabled:opacity-60">
-                {saving ? "Preparing your feed..." : "Enter Lexiq"}
+                {saving ? "Preparing your lists..." : "Enter Lexiq"}
               </button>
             </div>
           )}
