@@ -102,16 +102,20 @@ function AvatarPage() {
       </Link>
 
       <div className="mt-8 rounded-2xl bg-surface-2 ring-1 ring-border">
-        <p className="px-4 pt-4 text-[10px] uppercase tracking-widest text-muted-foreground">Account</p>
+        <p className="px-4 pt-4 text-[10px] uppercase tracking-widest text-muted-foreground">Settings</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-semibold">
+          <span>Appearance<span className="block text-[11px] font-normal text-muted-foreground">Auto: dark at night, light by day</span></span>
+          <ThemeToggle />
+        </div>
         <button
           onClick={() => {
             restartTutorial();
             navigate({ to: "/app" });
           }}
-          className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold hover:bg-surface"
+          className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-sm font-semibold hover:bg-surface"
         >
           <PlayCircle className="h-4 w-4 text-primary" />
-          Replay Tutorial
+          Watch the tutorial again
         </button>
         <Link to="/billing" className="flex items-center gap-3 border-t border-border px-4 py-3 text-sm font-semibold hover:bg-surface">
           <CreditCard className="h-4 w-4 text-muted-foreground" />
@@ -141,10 +145,6 @@ function AvatarPage() {
           <Shield className="h-4 w-4 text-muted-foreground" />
           Cookie settings
         </button>
-        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-sm font-semibold">
-          Appearance
-          <ThemeToggle />
-        </div>
         <button
           onClick={handleLogout}
           disabled={loggingOut}
