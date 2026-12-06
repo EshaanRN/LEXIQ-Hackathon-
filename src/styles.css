@@ -136,6 +136,38 @@
   --home-button-edge: oklch(0.37 0.17 295);
 }
 
+.lexiq-home {
+  --sky-top: oklch(0.24 0.09 285);
+  --sky-bottom: oklch(0.42 0.2 295);
+  --warning: oklch(0.82 0.17 70);
+}
+.home-sky { background: radial-gradient(ellipse 70% 60% at 75% 30%, oklch(0.55 0.22 310 / 0.55), transparent 70%), linear-gradient(180deg, var(--sky-top), var(--sky-bottom)); }
+.home-star { position: absolute; width: 3px; height: 3px; border-radius: 9999px; background: var(--primary-foreground); opacity: .3; animation: home-twinkle 3.5s ease-in-out infinite; }
+.home-float-word { position: absolute; font-family: var(--font-display); font-weight: 700; font-size: .85rem; color: var(--primary-foreground); opacity: .12; animation: home-drift 18s ease-in-out infinite; white-space: nowrap; }
+.home-hill { position: absolute; left: -10%; right: -10%; bottom: -60px; height: 120px; border-radius: 50% 50% 0 0; background: var(--background); }
+.home-glow-text { color: var(--success); text-shadow: 0 0 28px color-mix(in oklab, var(--success) 55%, transparent); }
+.home-cta { background: var(--success); color: var(--success-foreground); box-shadow: 0 5px 0 oklch(0.6 0.16 145); }
+.home-cta:hover { background: var(--success); filter: brightness(1.05); }
+.home-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 oklch(0.6 0.16 145); }
+.home-bubble { animation: home-pop .35s ease-out; box-shadow: 0 6px 0 color-mix(in oklab, var(--foreground) 15%, transparent); }
+.home-xp { animation: home-pop .4s ease-out; }
+.home-card-scene { perspective: 1200px; }
+.home-card { position: relative; min-height: 250px; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.home-card.is-flipped { transform: rotateY(180deg); }
+.home-face { position: absolute; inset: 0; border-radius: 1.75rem; backface-visibility: hidden; box-shadow: 0 10px 0 color-mix(in oklab, var(--foreground) 20%, transparent), 0 30px 60px -20px oklch(0.1 0.1 290 / .6); }
+.home-back { transform: rotateY(180deg); }
+.home-node { display: flex; width: 4.5rem; height: 4.5rem; align-items: center; justify-content: center; border-radius: 9999px; background: var(--success); color: var(--success-foreground); box-shadow: 0 6px 0 oklch(0.6 0.16 145); }
+.home-node.current { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 6px 0 var(--home-button-edge), 0 0 0 8px color-mix(in oklab, var(--primary) 18%, transparent); animation: home-pulse 2s ease-in-out infinite; }
+.home-node.locked { background: var(--secondary); color: var(--muted-foreground); box-shadow: 0 6px 0 var(--border); }
+@keyframes home-twinkle { 50% { opacity: .9; } }
+@keyframes home-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-24px); } }
+@keyframes home-pop { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes home-pulse { 50% { box-shadow: 0 6px 0 var(--home-button-edge), 0 0 0 14px color-mix(in oklab, var(--primary) 10%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .home-star, .home-float-word, .home-bubble, .home-xp, .home-node.current { animation: none; }
+  .home-card { transition: none; }
+}
+
 .home-primary {
   box-shadow: 0 4px 0 var(--home-button-edge);
 }

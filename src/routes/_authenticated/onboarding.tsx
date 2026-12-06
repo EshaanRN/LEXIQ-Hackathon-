@@ -84,7 +84,7 @@ function Onboarding() {
   const quizWords = VOCAB.slice(0, 5);
 
   const introLines = [
-    "Hoo there! I'm Nox. 🦉",
+    "Hoo there! I'm Knox. 🦉",
     "I'll be your guide here at Lexiq.",
     "Ready? Let's build your profile!",
   ];

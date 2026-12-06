@@ -17,7 +17,7 @@ export function Nox({ message, size = 96 }: NoxProps) {
     <div className="flex items-end gap-3">
       <img
         src={owlAsset.url}
-        alt="Nox the owl"
+        alt="Knox the owl"
         width={size}
         height={size}
         fetchPriority="high"

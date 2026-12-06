@@ -25,13 +25,13 @@ export const Route = createFileRoute("/_authenticated/coach")({
   component: CoachPage,
   head: () => ({
     meta: [
-      { title: "Ask Nox — LEXIQ vocabulary coach" },
+      { title: "Ask Knox — LEXIQ vocabulary coach" },
       {
         name: "description",
         content:
-          "Chat with Nox, the LEXIQ vocabulary coach, to clear up vocabulary and class terms, with examples and memory tips.",
+          "Chat with Knox, the LEXIQ vocabulary coach, to clear up vocabulary and class terms, with examples and memory tips.",
       },
-      { property: "og:title", content: "Ask Nox — LEXIQ vocabulary coach" },
+      { property: "og:title", content: "Ask Knox — LEXIQ vocabulary coach" },
       {
         property: "og:description",
         content: "Get friendly explanations for vocabulary and class terms you're stuck on.",
@@ -62,7 +62,7 @@ function CoachPage() {
         return token ? { Authorization: `Bearer ${token}` } : {};
       },
     }),
-    onError: (e) => setError(e.message || "Nox couldn't answer. Try again."),
+    onError: (e) => setError(e.message || "Knox couldn't answer. Try again."),
   });
 
   const busy = status === "submitted" || status === "streaming";
@@ -97,9 +97,9 @@ function CoachPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
-        <img src={owl} alt="Nox, the LEXIQ owl" className="h-9 w-9 object-contain" />
+        <img src={owl} alt="Knox, the LEXIQ owl" className="h-9 w-9 object-contain" />
         <div>
-          <h1 className="font-display text-lg font-bold leading-none">Ask Nox</h1>
+          <h1 className="font-display text-lg font-bold leading-none">Ask Knox</h1>
           <p className="text-[11px] text-muted-foreground">Your vocabulary coach</p>
         </div>
       </header>
@@ -148,7 +148,7 @@ function CoachPage() {
           })}
 
           {status === "submitted" && (
-            <Shimmer className="text-sm">Nox is thinking…</Shimmer>
+            <Shimmer className="text-sm">Knox is thinking…</Shimmer>
           )}
           {error && <p className="text-sm text-danger">{error}</p>}
         </ConversationContent>

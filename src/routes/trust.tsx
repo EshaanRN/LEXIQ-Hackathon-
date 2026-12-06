@@ -110,7 +110,7 @@ function TrustPage() {
 
           <Block title="Fonts, artwork & content licensing">
             Lexiq uses self-hosted open-source typefaces licensed under the SIL Open Font License.
-            Illustrations, the Nox mascot, and screenshots are original work owned by LEXIQ or licensed
+            Illustrations, the Knox mascot, and screenshots are original work owned by LEXIQ or licensed
             for commercial use. Vocabulary definitions and examples are written for Lexiq.
           </Block>
 

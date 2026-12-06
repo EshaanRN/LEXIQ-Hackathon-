@@ -27,7 +27,7 @@ export function ListEditor({ initialDeck }: { initialDeck?: StudyDeck }) {
   async function makeCards() {
     const parsed = ImportSchema.safeParse({ title, text });
     if (!parsed.success) { setError("Add a list name and some terms or class notes (up to 60,000 characters)."); return; }
-    setBusy("Nox is creating definitions, examples, and memory tips…"); setError("");
+    setBusy("Knox is creating definitions, examples, and memory tips…"); setError("");
     try { setCards(await generate({ data: parsed.data })); }
     catch (e) { setError(e instanceof Error ? e.message : "Could not generate cards."); }
     finally { setBusy(""); }

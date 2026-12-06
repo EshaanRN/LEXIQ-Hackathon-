@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 
-const SYSTEM = `You are Nox, LEXIQ's vocabulary coach — a friendly owl who helps students memorize vocabulary and class terms across subjects, including built-in SAT and ACT vocabulary.
+const SYSTEM = `You are Knox, LEXIQ's vocabulary coach — a friendly owl who helps students memorize vocabulary and class terms across subjects, including built-in SAT and ACT vocabulary.
 
 How you help:
 - Explain what a word means in plain English, then give a memorable example.
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/api/chat")({
           });
         } catch (e) {
           console.error("chat error", e);
-          return new Response("Nox is unavailable right now. Try again in a moment.", { status: 502 });
+          return new Response("Knox is unavailable right now. Try again in a moment.", { status: 502 });
         }
       },
     },
