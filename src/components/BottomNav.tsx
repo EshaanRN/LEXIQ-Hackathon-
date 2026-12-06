@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Layers, Library, Target, BarChart3, User, MessageCircle } from "lucide-react";
+import { Layers, Library, Target, BarChart3, User } from "lucide-react";
 import owlAsset from "@/assets/lexiq-owl-transparent.png.asset.json";
 
 const owl = owlAsset.url;
@@ -15,14 +15,11 @@ export function BottomNav() {
           to="/coach"
           preload="intent"
           aria-label="Ask Knox about a word"
-          style={{ bottom: "calc(9.5rem + env(safe-area-inset-bottom))" }}
-          className="fixed right-3 z-40 flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 py-2 pl-2 pr-4 shadow-lg backdrop-blur transition hover:-translate-y-0.5 hover:border-primary active:scale-95"
+          title="Ask Knox"
+          style={{ bottom: "calc(4.75rem + env(safe-area-inset-bottom))" }}
+          className="fixed left-3 z-40 flex size-12 items-center justify-center rounded-full border-2 border-primary/40 bg-card shadow-lg transition hover:scale-105 hover:border-primary active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <img src={owl} alt="" className="h-7 w-7 object-contain" />
-          <span className="font-display text-[11px] font-bold uppercase tracking-widest text-primary">
-            Ask Knox
-          </span>
-          <MessageCircle className="h-3.5 w-3.5 text-primary" />
+          <img src={owl} alt="" className="size-9 object-contain" />
         </Link>
       )}
       <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-2xl border-t border-border bg-background/85 px-2 py-2 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
