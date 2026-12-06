@@ -4,7 +4,7 @@ import owlAsset from "@/assets/lexiq-owl-transparent.png.asset.json";
 /** TikTok-style splash: black bg, animated owl reveal, particles. */
 export function Splash({ tagline = "Swipe. Learn. Level up." }: { tagline?: string }) {
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-background">
       {Array.from({ length: 18 }).map((_, i) => (
         <motion.span
           key={i}
@@ -47,7 +47,7 @@ export function Splash({ tagline = "Swipe. Learn. Level up." }: { tagline?: stri
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.35 }}
-          className="mt-6 font-display text-4xl font-bold tracking-tight text-white"
+          className="mt-6 font-display text-4xl font-bold tracking-tight text-foreground"
         >
           Lexiq
         </motion.h1>
@@ -55,7 +55,7 @@ export function Splash({ tagline = "Swipe. Learn. Level up." }: { tagline?: stri
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.7 }}
           transition={{ delay: 0.75, duration: 0.35 }}
-          className="mt-2 text-xs uppercase tracking-[0.4em] text-white/60"
+          className="mt-2 text-xs uppercase tracking-[0.4em] text-muted-foreground"
         >
           {tagline}
         </motion.p>

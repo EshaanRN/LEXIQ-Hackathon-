@@ -54,6 +54,50 @@
 
 :root {
   --radius: 1.25rem;
+  --background: oklch(0.985 0.008 295);
+  --foreground: oklch(0.28 0.055 290);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.955 0.02 295);
+  --surface-3: oklch(0.93 0.03 295);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.055 290);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.055 290);
+  --primary: oklch(0.52 0.23 295);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.025 295);
+  --secondary-foreground: oklch(0.28 0.055 290);
+  --muted: oklch(0.95 0.02 295);
+  --muted-foreground: oklch(0.48 0.035 290);
+  --accent: oklch(0.62 0.22 320);
+  --accent-foreground: oklch(1 0 0);
+  --success: oklch(0.72 0.2 145);
+  --success-foreground: oklch(0.99 0 0);
+  --danger: oklch(0.62 0.24 20);
+  --danger-foreground: oklch(1 0 0);
+  --destructive: oklch(0.62 0.24 20);
+  --destructive-foreground: oklch(1 0 0);
+  --gold: oklch(0.75 0.17 75);
+  --border: oklch(0.9 0.025 295);
+  --input: oklch(0.9 0.025 295);
+  --ring: oklch(0.52 0.23 295);
+  --chart-1: oklch(0.52 0.23 295);
+  --chart-2: oklch(0.62 0.22 320);
+  --chart-3: oklch(0.75 0.17 75);
+  --chart-4: oklch(0.62 0.24 20);
+  --chart-5: oklch(0.6 0.18 220);
+  --sidebar: oklch(0.97 0.012 295);
+  --sidebar-foreground: oklch(0.28 0.055 290);
+  --sidebar-primary: oklch(0.52 0.23 295);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.025 295);
+  --sidebar-accent-foreground: oklch(0.28 0.055 290);
+  --sidebar-border: oklch(0.9 0.025 295);
+  --sidebar-ring: oklch(0.52 0.23 295);
+}
+
+.dark {
+  --radius: 1.25rem;
 
   --background: oklch(0.16 0.02 270);
   --foreground: oklch(0.98 0.005 270);
@@ -112,10 +156,6 @@
 
 }
 
-.dark {
-  --background: oklch(0.16 0.02 270);
-  --foreground: oklch(0.98 0.005 270);
-}
 
 /* Public home palette is intentionally separate from the study app. */
 .lexiq-home {
@@ -184,12 +224,12 @@
 
   html, body, #root {
     height: 100%;
-    background-color: oklch(0.16 0.02 270);
+    background-color: var(--background);
   }
 
   body {
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.62 0.24 295 / 0.18), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
       radial-gradient(ellipse 60% 50% at 90% 100%, oklch(0.7 0.22 320 / 0.14), transparent 60%),
       var(--color-background);
     color: var(--color-foreground);
@@ -210,7 +250,7 @@
 
 
 @utility text-gradient-primary {
-  color: #ffffff;
+  color: var(--foreground);
 }
 
 @keyframes route-enter {
@@ -263,3 +303,17 @@
 .duo-wave { height: 10px; animation: duo-wave .8s ease-in-out infinite; }
 @keyframes duo-wave { 50% { height: 28px; } }
 @media (prefers-reduced-motion: reduce) { .duo-wave { animation: none; height: 18px; } }
+
+/* Knox reactions: the single original image only, no extra wings */
+.knox-hop { animation: knox-hop .7s cubic-bezier(.3,1.6,.5,1) 2; }
+.knox-shake { animation: knox-shake .5s ease-in-out; }
+.knox-listen { animation: knox-listen 1s ease-in-out infinite; }
+.knox-xp { animation: home-pop .45s ease-out; }
+@keyframes knox-hop { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-18px) scale(1.06, .96); } 60% { transform: translateY(0) scale(1.04, .94); } }
+@keyframes knox-shake { 20%,60% { transform: translateX(-6px) rotate(-4deg); } 40%,80% { transform: translateX(6px) rotate(4deg); } }
+@keyframes knox-listen { 50% { transform: scale(1.05); } }
+.duo-levelup { animation: duo-levelup .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes duo-levelup { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.duo-confetti { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: duo-confetti 2.4s ease-in forwards; }
+@keyframes duo-confetti { to { transform: translateY(105vh) rotate(720deg); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .knox-hop, .knox-shake, .knox-listen, .duo-levelup, .duo-confetti { animation: none; } .duo-confetti { display: none; } }

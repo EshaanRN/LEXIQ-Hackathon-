@@ -68,6 +68,7 @@ function CheckpointPage() {
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState<Scored[]>([]);
   const [lastScored, setLastScored] = useState<Scored | null>(null);
+  const [levelBefore, setLevelBefore] = useState(g.level);
   const [restoreOffer, setRestoreOffer] = useState<SavedSession | null>(null);
   const [initialAnswers, setInitialAnswers] = useState<{ pron: string; def: string; sent: string } | null>(null);
 
@@ -102,6 +103,7 @@ function CheckpointPage() {
       setRestoreOffer(null);
       return;
     }
+    setLevelBefore(g.level);
     setMode(saved.mode);
     setCount(saved.count);
     setQueue(restored);
@@ -120,6 +122,8 @@ function CheckpointPage() {
   function start() {
     const words = pickCheckpointWords(count);
     if (words.length === 0) return;
+    setLevelBefore(g.level);
+    if (typeof Notification !== "undefined" && Notification.permission === "default") void Notification.requestPermission().catch(() => {});
     setQueue(words);
     setIdx(0);
     setResults([]);
@@ -322,7 +326,7 @@ function CheckpointPage() {
         document.body,
       )}
 
-      {phase === "results" && <CheckpointResults results={results} onDone={() => setPhase("intro")} />}
+      {phase === "results" && <CheckpointResults results={results} levelBefore={levelBefore} onDone={() => setPhase("intro")} />}
 
       <XPToast />
     </main>
@@ -732,10 +736,10 @@ function InlineFeedback({ fb }: { fb: FieldFeedback }) {
   );
 }
 
-function LexiqMascot({ listening }: { listening: boolean }) {
+function LexiqMascot({ listening, mood = "idle" }: { listening: boolean; mood?: "idle" | "happy" | "sad" }) {
   return (
-    <div className="relative h-24 w-24 shrink-0 select-none">
-      <span aria-hidden className={`absolute inset-1 -z-10 rounded-full blur-2xl ${listening ? "bg-primary/60" : "bg-primary/30"}`} />
+    <div className={`relative h-24 w-24 shrink-0 select-none ${mood === "happy" ? "knox-hop" : mood === "sad" ? "knox-shake" : listening ? "knox-listen" : ""}`}>
+      <span aria-hidden className={`absolute inset-1 -z-10 rounded-full blur-2xl ${listening ? "bg-primary/60" : mood === "happy" ? "bg-success/50" : "bg-primary/30"}`} />
       <img src={owlMascot} alt="Knox the owl" width={96} height={96} className="h-full w-full object-contain" draggable={false} />
     </div>
   );
@@ -806,7 +810,8 @@ function QuestionFeedback({ scored, isLast, onNext }: { scored: Scored; isLast: 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-5 text-center">
-        <LexiqMascot listening={false} />
+        <LexiqMascot listening={false} mood={correct ? "happy" : "sad"} />
+        {correct && <p className="knox-xp mt-2 font-display text-lg font-bold text-gold">+{Math.round(scored.totalScore / 10)} XP</p>}
         <h2 className="mt-4 font-display text-4xl font-bold">{scored.word.word}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{scored.word.pronunciation} · {scored.word.partOfSpeech}</p>
         <p className="mt-4 max-w-sm text-sm">{scored.word.studentDefinition}</p>
@@ -829,14 +834,29 @@ function QuestionFeedback({ scored, isLast, onNext }: { scored: Scored; isLast: 
   );
 }
 
-function CheckpointResults({ results, onDone }: { results: Scored[]; onDone: () => void }) {
+function CheckpointResults({ results, onDone, levelBefore }: { results: Scored[]; onDone: () => void; levelBefore: number }) {
+  const g = useGame();
+  const leveledUp = g.level > levelBefore;
+  useEffect(() => {
+    playFeedbackTone(true);
+    if (leveledUp && typeof Notification !== "undefined" && Notification.permission === "granted") {
+      try { new Notification("Level up! 🎉", { body: `You reached level ${g.level} on LEXIQ. Keep going!` }); } catch { /* ignore */ }
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const avg = useMemo(() => Math.round(results.reduce((s, r) => s + r.totalScore, 0) / Math.max(1, results.length)), [results]);
   const perfect = avg >= 95;
   const right = results.filter(r => r.totalScore >= 76).length;
   return (
     <div className="mt-6 space-y-6 text-center">
-      <div className="flex justify-center"><LexiqMascot listening={false} /></div>
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0">{Array.from({ length: 30 }).map((_, i) => <span key={i} className="duo-confetti" style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 10) * 0.08}s`, background: ["var(--success)", "var(--primary)", "var(--gold)", "var(--accent)"][i % 4] }} />)}</div>
+      <div className="flex justify-center"><LexiqMascot listening={false} mood="happy" /></div>
       <h2 className="font-display text-3xl font-bold text-success">{perfect ? "Perfect lesson!" : "Lesson complete!"}</h2>
+      {leveledUp && (
+        <div role="status" className="duo-levelup mx-auto flex max-w-xs items-center gap-3 rounded-2xl border-2 border-gold bg-card p-4 text-left">
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gold font-display text-2xl font-bold text-background">{g.level}</span>
+          <div><p className="font-display text-lg font-bold text-gold">Level up!</p><p className="text-sm text-muted-foreground">You reached level {g.level}. +{(g.level - levelBefore) * 100} coins</p></div>
+        </div>
+      )}
       <div className="grid grid-cols-3 gap-3">
         {[{ label: "Total XP", value: perfect ? 250 : 100, cls: "border-gold text-gold" }, { label: "Score", value: `${avg}%`, cls: "border-success text-success" }, { label: "Correct", value: `${right}/${results.length}`, cls: "border-primary text-primary" }].map(t => (
           <div key={t.label} className={`overflow-hidden rounded-2xl border-2 ${t.cls}`}>

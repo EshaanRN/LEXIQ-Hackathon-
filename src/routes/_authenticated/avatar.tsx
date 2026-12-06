@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, LogOut, FileText, Check, CreditCard, Shield, PlayCircle } from "lucide-react";
 import { useState } from "react";
@@ -140,6 +141,10 @@ function AvatarPage() {
           <Shield className="h-4 w-4 text-muted-foreground" />
           Cookie settings
         </button>
+        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-sm font-semibold">
+          Appearance
+          <ThemeToggle />
+        </div>
         <button
           onClick={handleLogout}
           disabled={loggingOut}

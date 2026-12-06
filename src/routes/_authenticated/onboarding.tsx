@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { saveInterests } from "@/lib/interests";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
@@ -271,6 +272,11 @@ function Onboarding() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <p className="text-xs font-bold text-muted-foreground">Pick your look</p>
+        <ThemeToggle />
+      </div>
 
       <div className="mb-4">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
