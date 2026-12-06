@@ -254,3 +254,12 @@
   }
 }
 
+
+/* Duolingo-style lesson buttons for the test flow */
+.duo-btn { box-shadow: 0 4px 0 var(--border); transition: transform .1s, box-shadow .1s; }
+.duo-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+.duo-green { background: var(--success); color: var(--success-foreground); box-shadow: 0 4px 0 color-mix(in oklab, var(--success) 65%, black); }
+.duo-red { background: var(--danger); color: var(--danger-foreground); box-shadow: 0 4px 0 color-mix(in oklab, var(--danger) 65%, black); }
+.duo-wave { height: 10px; animation: duo-wave .8s ease-in-out infinite; }
+@keyframes duo-wave { 50% { height: 28px; } }
+@media (prefers-reduced-motion: reduce) { .duo-wave { animation: none; height: 18px; } }

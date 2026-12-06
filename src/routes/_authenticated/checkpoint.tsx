@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Mic, Keyboard, Sparkles, CheckCircle2, XCircle, Loader2, RotateCcw, Pencil } from "lucide-react";
+import { ArrowLeft, Mic, X, Heart, Keyboard, Sparkles, CheckCircle2, XCircle, Loader2, RotateCcw, Pencil } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { XPToast } from "@/components/XPToast";
 import {
@@ -16,7 +16,7 @@ import {
 import { gradeAnswerField, gradeCheckpointAnswer } from "@/lib/grade.functions";
 import { VOCAB, type VocabWord } from "@/data/vocab";
 import owlAsset from "@/assets/lexiq-owl-transparent.png.asset.json";
-import { motion } from "framer-motion";
+import { createPortal } from "react-dom";
 const owlMascot = owlAsset.url;
 
 export const Route = createFileRoute("/_authenticated/checkpoint")({
@@ -159,7 +159,7 @@ function CheckpointPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
-        <h1 className="font-display text-xl font-bold">Vocabulary Checkpoint</h1>
+        <h1 className="font-display text-xl font-bold">Test yourself</h1>
       </div>
 
       {restoreOffer && phase === "intro" && (
@@ -205,8 +205,8 @@ function CheckpointPage() {
           <div>
             <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Pick a mode</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <ModeCard active={mode === "typing"} onClick={() => setMode("typing")} icon={<Keyboard className="h-5 w-5" />} title="Typing" desc="Type the definition + a sentence. Great for libraries." />
-              <ModeCard active={mode === "speaking"} onClick={() => setMode("speaking")} icon={<Mic className="h-5 w-5" />} title="Speaking" desc="Pronounce + define + use the word aloud. AI grades each part instantly." />
+              <ModeCard active={mode === "typing"} onClick={() => setMode("typing")} icon={<Keyboard className="h-5 w-5" />} title="Quiet mode" desc="Type each answer. Great for libraries." />
+              <ModeCard active={mode === "speaking"} onClick={() => setMode("speaking")} icon={<Mic className="h-5 w-5" />} title="Speak & type" desc="Say the word out loud, then speak or type the meaning and a sentence." />
             </div>
           </div>
 
@@ -243,8 +243,8 @@ function CheckpointPage() {
 
           <button onClick={start}
             disabled={pickCheckpointWords(count).length === 0}
-            className="w-full rounded-full bg-primary py-3.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary disabled:opacity-40">
-            Start Checkpoint
+            className="duo-btn duo-green h-14 w-full rounded-2xl font-display text-base font-bold uppercase tracking-widest disabled:opacity-40">
+            Start lesson
           </button>
           {pickCheckpointWords(count).length === 0 && (
             <p className="text-center text-xs text-muted-foreground">Learn a few words first, then come back!</p>
@@ -270,43 +270,56 @@ function CheckpointPage() {
         </div>
       )}
 
+      {phase === "test" && createPortal(
+        <div className="fixed inset-0 z-[60] flex flex-col bg-background">
+          <div className="mx-auto flex w-full max-w-xl items-center gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+            <button type="button" aria-label="Quit lesson" onClick={() => { const saved = loadCheckpointSession<SavedSession>(); setPhase("intro"); if (saved) setRestoreOffer(saved); }}
+              className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary"><X className="h-6 w-6" /></button>
+            <div className="h-4 flex-1 overflow-hidden rounded-full bg-secondary" role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={idx + (lastScored ? 1 : 0)}>
+              <div className="duo-progress h-full rounded-full bg-success transition-[width] duration-500" style={{ width: `${((idx + (lastScored ? 1 : 0)) / Math.max(1, queue.length)) * 100}%` }} />
+            </div>
+            <span className="flex items-center gap-1 font-display font-bold text-danger"><Heart className="h-5 w-5 fill-current" />{Math.max(0, 5 - results.filter(r => r.totalScore < 76).length)}</span>
+          </div>
       {phase === "test" && queue[idx] && !lastScored && (
-        <CheckpointQuestion
-          key={queue[idx].id}
-          word={queue[idx]}
-          mode={mode}
-          index={idx}
-          total={queue.length}
-          initial={initialAnswers ?? undefined}
-          onProgress={(p) => {
-            saveCheckpointSession({
-              mode, count, phase: "test",
-              queueIds: queue.map((w) => w.id),
-              idx, results,
-              inProgress: p,
-            } satisfies SavedSession);
-          }}
-          onScored={handleScored}
-          onSkip={() => {
-            // Skip = mark as not learned and move on so user never gets stuck.
-            handleScored({
-              word: queue[idx],
-              pronunciationScore: 0,
-              definitionScore: 0,
-              contextScore: 0,
-              totalScore: 0,
-              feedback: "Skipped — we'll show this word again soon.",
-            });
-          }}
-        />
+            <CheckpointQuestion
+              key={queue[idx].id}
+              word={queue[idx]}
+              mode={mode}
+              index={idx}
+              total={queue.length}
+              initial={initialAnswers ?? undefined}
+              onProgress={(p) => {
+                saveCheckpointSession({
+                  mode, count, phase: "test",
+                  queueIds: queue.map((w) => w.id),
+                  idx, results,
+                  inProgress: p,
+                } satisfies SavedSession);
+              }}
+              onScored={handleScored}
+              onSkip={() => {
+                // Skip = mark as not learned and move on so user never gets stuck.
+                handleScored({
+                  word: queue[idx],
+                  pronunciationScore: 0,
+                  definitionScore: 0,
+                  contextScore: 0,
+                  totalScore: 0,
+                  feedback: "Skipped — we'll show this word again soon.",
+                });
+              }}
+            />
       )}
 
-      {phase === "test" && lastScored && (
-        <QuestionFeedback
-          scored={lastScored}
-          isLast={idx + 1 >= queue.length}
-          onNext={advance}
-        />
+              {phase === "test" && lastScored && (
+            <QuestionFeedback
+              scored={lastScored}
+              isLast={idx + 1 >= queue.length}
+              onNext={advance}
+            />
+      )}
+        </div>,
+        document.body,
       )}
 
       {phase === "results" && <CheckpointResults results={results} onDone={() => setPhase("intro")} />}
@@ -548,84 +561,91 @@ function CheckpointQuestion({ word, mode, index, total, initial, onProgress, onS
     }
   }
 
-  const canSubmit = definition.trim().length > 3 && sentence.trim().length > 5 && (mode === "typing" || pronunciationTranscript.trim().length > 0);
+  const steps: Array<"pron" | "def" | "sent"> = mode === "speaking" ? ["pron", "def", "sent"] : ["def", "sent"];
+  const [stepIdx, setStepIdx] = useState(0);
+  const step = steps[stepIdx]!;
+  const value = step === "pron" ? pronunciationTranscript : step === "def" ? definition : sentence;
+  const ready = step === "pron" ? value.trim().length > 0 : step === "def" ? value.trim().length > 3 : value.trim().length > 5;
+  const isLastStep = stepIdx === steps.length - 1;
+  const [typingOpen, setTypingOpen] = useState(!speechSupported);
+
+  function setValue(v: string) {
+    if (step === "pron") { setPron(v); setPronFb(null); }
+    else if (step === "def") { setDef(v); setDefFb(null); }
+    else { setSent(v); setSentFb(null); }
+  }
+  function continueStep() {
+    if (!ready || grading) return;
+    cancelListening();
+    if (isLastStep) { void submit(); return; }
+    setStepIdx(i => i + 1);
+    setVoiceError(null);
+    setTypingOpen(!speechSupported);
+  }
+
+  const prompt = step === "pron"
+    ? { title: "Say this word", bubble: word.word, hint: `${word.pronunciation} · ${word.partOfSpeech}` }
+    : step === "def"
+      ? { title: "What does this mean?", bubble: word.word, hint: "Explain it in your own words." }
+      : { title: "Use it in a sentence", bubble: word.word, hint: "Show you know what it means." };
+  const isListening = listening === step;
 
   return (
-    <div className="mt-6 space-y-4">
-      <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Word {index + 1} of {total}</p>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-5 pt-6">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-primary">Word {index + 1} of {total} · step {stepIdx + 1} of {steps.length}</p>
+        <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{prompt.title}</h2>
 
-      {mode === "speaking" ? (
-        <DuoSpeakingHeader
-          word={word}
-          listening={listening === "pron"}
-          transcript={pronunciationTranscript}
-          supported={speechSupported}
-          onSpeak={() => listen("pron")}
-          onCancel={cancelListening}
-          feedback={pronFb}
-          voiceError={voiceError}
-          onUseTyping={() => { setForceTyping(true); setVoiceError(null); }}
-        />
-      ) : (
-        <div className="rounded-3xl border border-border bg-card p-6 text-center">
-          <h2 className="font-display text-5xl font-bold text-gradient-primary">{word.word}</h2>
-          <p className="mt-2 text-xs text-muted-foreground">{word.pronunciation} · {word.partOfSpeech}</p>
+        <div className="mt-6 flex items-end gap-3">
+          <LexiqMascot listening={isListening} />
+          <div className="relative mb-3 rounded-2xl border-2 border-border bg-card px-4 py-3">
+            <span aria-hidden className="absolute -left-2 bottom-4 h-3.5 w-3.5 rotate-45 border-b-2 border-l-2 border-border bg-card" />
+            <p className="font-display text-2xl font-bold">{prompt.bubble}</p>
+            <p className="text-xs text-muted-foreground">{prompt.hint}</p>
+          </div>
         </div>
-      )}
 
-      {mode === "speaking" && forceTyping && (
-        <div className="rounded-2xl border border-border bg-surface-2 px-4 py-2 text-[11px] text-muted-foreground">
-          Voice input disabled — type the word's pronunciation/spelling below.
-          <input
-            value={pronunciationTranscript}
-            onChange={(e) => { setPron(e.target.value); setPronFb(null); }}
-            placeholder={`Type "${word.word}"`}
-            className="mt-2 w-full rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-          />
+        <div className="mt-8">
+          {speechSupported && !typingOpen ? (
+            <button type="button" onClick={isListening ? cancelListening : () => listen(step)}
+              className={`duo-btn flex h-24 w-full items-center justify-center gap-3 rounded-2xl border-2 font-display text-base font-bold uppercase tracking-widest transition active:translate-y-1 ${isListening ? "border-primary bg-primary/10 text-primary" : "border-border bg-card text-primary"}`}>
+              {isListening ? <span className="flex items-end gap-1" aria-hidden>{[0,1,2,3,4].map(i => <span key={i} className="duo-wave w-1.5 rounded-full bg-primary" style={{ animationDelay: `${i * 0.12}s` }} />)}</span> : <Mic className="h-7 w-7" />}
+              {isListening ? "Listening… tap to stop" : "Tap to speak"}
+            </button>
+          ) : (
+            <div className="relative">
+              <textarea autoFocus value={value} onChange={e => setValue(e.target.value)}
+                onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); continueStep(); } }}
+                rows={step === "pron" ? 1 : 3}
+                placeholder={step === "pron" ? `Type "${word.word}"` : step === "def" ? "Type the meaning…" : "Type your sentence…"}
+                className="w-full resize-none rounded-2xl border-2 border-border bg-card px-4 py-3 pr-14 text-base focus:border-primary focus:outline-none" />
+              {speechSupported && (
+                <button type="button" aria-label={isListening ? "Stop listening" : "Speak your answer"} onClick={isListening ? cancelListening : () => listen(step)}
+                  className={`absolute right-3 top-3 grid size-9 place-items-center rounded-full ${isListening ? "bg-primary text-primary-foreground animate-pulse" : "bg-secondary text-primary"}`}><Mic className="h-4 w-4" /></button>
+              )}
+            </div>
+          )}
+
+          {value && !typingOpen && <p className="mt-3 rounded-xl bg-secondary px-4 py-2 text-sm">“{value}”</p>}
+          {voiceError && <p className="mt-3 text-sm font-semibold text-danger">{voiceError}</p>}
+
+          <button type="button" onClick={() => { cancelListening(); setTypingOpen(o => !o); if (!speechSupported) setForceTyping(true); }}
+            className="mt-5 flex w-full items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground">
+            {typingOpen ? (speechSupported ? <><Mic className="h-4 w-4" /> Use my voice instead</> : null) : <><Keyboard className="h-4 w-4" /> Can't speak now? Type instead</>}
+          </button>
         </div>
-      )}
+      </div>
 
-      <Block title={`${mode === "speaking" ? "2." : "1."} Define the word`} feedback={defFb}>
-        <textarea value={definition}
-          onChange={(e) => { setDef(e.target.value); setDefFb(null); }}
-          onBlur={() => mode === "speaking" && definition.trim() && !defFb && checkField("definition", definition)}
-          rows={2}
-          placeholder="Type the meaning in your own words…"
-          className="w-full rounded-2xl border border-border bg-surface-2 px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
-        {mode === "speaking" && speechSupported && (
-          <button onClick={() => listen("def")} disabled={listening !== null}
-            className="mt-2 rounded-full bg-surface-2 px-3 py-1 text-[11px] font-bold ring-1 ring-border">
-            <Mic className="mr-1 inline h-3 w-3" />{listening === "def" ? "Listening…" : "Speak instead"}
+      <div className="border-t-2 border-border bg-background px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex w-full max-w-xl gap-3">
+          <button type="button" onClick={() => { cancelListening(); onSkip(); }}
+            className="duo-btn h-12 flex-1 rounded-2xl border-2 border-border bg-card font-display text-sm font-bold uppercase tracking-widest text-muted-foreground">Skip</button>
+          <button type="button" onClick={continueStep} disabled={!ready || grading}
+            className="duo-btn duo-green h-12 flex-[2] rounded-2xl font-display text-sm font-bold uppercase tracking-widest disabled:opacity-40">
+            {grading ? <><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Checking…</> : isLastStep ? "Check" : "Continue"}
           </button>
-        )}
-      </Block>
-
-      <Block title={`${mode === "speaking" ? "3." : "2."} Use it in a sentence`} feedback={sentFb}>
-        <textarea value={sentence}
-          onChange={(e) => { setSent(e.target.value); setSentFb(null); }}
-          onBlur={() => mode === "speaking" && sentence.trim() && !sentFb && checkField("sentence", sentence)}
-          rows={2}
-          placeholder="Write an original sentence that shows the meaning."
-          className="w-full rounded-2xl border border-border bg-surface-2 px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
-        {mode === "speaking" && speechSupported && (
-          <button onClick={() => listen("sent")} disabled={listening !== null}
-            className="mt-2 rounded-full bg-surface-2 px-3 py-1 text-[11px] font-bold ring-1 ring-border">
-            <Mic className="mr-1 inline h-3 w-3" />{listening === "sent" ? "Listening…" : "Speak instead"}
-          </button>
-        )}
-      </Block>
-
-      <button onClick={submit} disabled={!canSubmit || grading}
-        className="w-full rounded-full bg-primary py-3.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary disabled:opacity-40">
-        {grading ? <><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />AI grading…</> : "Submit Answer"}
-      </button>
-
-      <button
-        onClick={() => { cancelListening(); onSkip(); }}
-        className="w-full rounded-full bg-surface-2 py-2.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground ring-1 ring-border transition hover:text-foreground"
-      >
-        Skip this word
-      </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -714,46 +734,10 @@ function InlineFeedback({ fb }: { fb: FieldFeedback }) {
 
 function LexiqMascot({ listening }: { listening: boolean }) {
   return (
-    <motion.button
-      type="button"
-      aria-label="Lexiq owl"
-      whileTap={{ scale: 0.9, rotate: -8 }}
-      whileHover={{ scale: 1.08, rotate: 4 }}
-      className="relative h-24 w-24 shrink-0 cursor-pointer select-none bg-transparent p-0"
-    >
-      {/* Soft glow halo that fits the dark theme */}
-      <motion.span
-        aria-hidden
-        className="absolute inset-1 -z-10 rounded-full bg-primary/40 blur-2xl"
-        animate={{ opacity: listening ? [0.5, 0.9, 0.5] : [0.3, 0.55, 0.3], scale: listening ? [1, 1.15, 1] : [1, 1.05, 1] }}
-        transition={{ duration: listening ? 0.9 : 2.4, repeat: Infinity, ease: "easeInOut" }}
-      />
-      {/* Floating + tilt animation */}
-      <motion.div
-        className="h-full w-full"
-        animate={
-          listening
-            ? { y: [0, -6, 0, -6, 0], rotate: [-4, 4, -4, 4, -4] }
-            : { y: [0, -8, 0], rotate: [-3, 3, -3] }
-        }
-        transition={{
-          duration: listening ? 0.8 : 3.4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      >
-        <img
-          src={owlMascot}
-          alt="Lexiq owl mascot"
-          width={96}
-          height={96}
-          loading="lazy"
-          className="h-full w-full object-contain drop-shadow-[0_8px_20px_rgba(124,58,237,0.45)]"
-          draggable={false}
-          style={{ filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.35))" }}
-        />
-      </motion.div>
-    </motion.button>
+    <div className="relative h-24 w-24 shrink-0 select-none">
+      <span aria-hidden className={`absolute inset-1 -z-10 rounded-full blur-2xl ${listening ? "bg-primary/60" : "bg-primary/30"}`} />
+      <img src={owlMascot} alt="Knox the owl" width={96} height={96} className="h-full w-full object-contain" draggable={false} />
+    </div>
   );
 }
 
@@ -814,30 +798,33 @@ function playFeedbackTone(correct: boolean) {
 function QuestionFeedback({ scored, isLast, onNext }: { scored: Scored; isLast: boolean; onNext: () => void }) {
   const correct = scored.totalScore >= 76;
   useEffect(() => { playFeedbackTone(correct); }, [correct]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Enter") onNext(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext]);
   return (
-    <div className="mt-6 space-y-4 animate-fade-in">
-      <div className={`rounded-3xl border p-6 text-center ${correct ? "border-success/40 bg-success/10" : "border-danger/40 bg-danger/10"}`}>
-        {correct ? <CheckCircle2 className="mx-auto h-12 w-12 text-success animate-scale-in" /> : <XCircle className="mx-auto h-12 w-12 text-danger animate-scale-in" />}
-        <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">{correct ? "Correct!" : "Not quite"}</p>
-        <h2 className="mt-1 font-display text-4xl font-bold">{scored.word.word}</h2>
-        <p className="mt-1 text-xs text-muted-foreground">{scored.word.pronunciation} · {scored.word.partOfSpeech}</p>
-        <div className="mt-3 font-display text-5xl font-bold text-gradient-primary tabular-nums">{scored.totalScore}</div>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-5 text-center">
+        <LexiqMascot listening={false} />
+        <h2 className="mt-4 font-display text-4xl font-bold">{scored.word.word}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{scored.word.pronunciation} · {scored.word.partOfSpeech}</p>
+        <p className="mt-4 max-w-sm text-sm">{scored.word.studentDefinition}</p>
       </div>
-
-      <div className="rounded-2xl bg-card p-4 ring-1 ring-border">
-        <p className="text-[10px] uppercase tracking-widest text-primary">Coach feedback</p>
-        <p className="mt-1 text-sm">{scored.feedback}</p>
-        <div className="mt-3 flex gap-3 text-[10px] uppercase tracking-widest text-muted-foreground">
-          <span>Pron {scored.pronunciationScore}</span>
-          <span>Def {scored.definitionScore}</span>
-          <span>Ctx {scored.contextScore}</span>
+      <div className={`animate-in slide-in-from-bottom duration-300 px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] ${correct ? "bg-success/15" : "bg-danger/15"}`}>
+        <div className="mx-auto w-full max-w-xl">
+          <div className={`flex items-center gap-2 font-display text-xl font-bold ${correct ? "text-success" : "text-danger"}`}>
+            {correct ? <CheckCircle2 className="h-7 w-7" /> : <XCircle className="h-7 w-7" />}
+            {correct ? ["Amazing!", "Nicely done!", "You got it!"][scored.word.word.length % 3] : "Not quite — keep going!"}
+            <span className="ml-auto tabular-nums">{scored.totalScore}</span>
+          </div>
+          <p className="mt-2 text-sm">{scored.feedback}</p>
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Say {scored.pronunciationScore} · Meaning {scored.definitionScore} · Sentence {scored.contextScore}</p>
+          <button onClick={onNext} className={`duo-btn mt-4 h-12 w-full rounded-2xl font-display text-sm font-bold uppercase tracking-widest ${correct ? "duo-green" : "duo-red"}`}>
+            {isLast ? "Finish" : "Continue"}
+          </button>
         </div>
       </div>
-
-      <button onClick={onNext}
-        className="w-full rounded-full bg-primary py-3.5 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary transition active:scale-95">
-        {isLast ? "See Results" : "Next Word"}
-      </button>
     </div>
   );
 }
@@ -845,36 +832,28 @@ function QuestionFeedback({ scored, isLast, onNext }: { scored: Scored; isLast: 
 function CheckpointResults({ results, onDone }: { results: Scored[]; onDone: () => void }) {
   const avg = useMemo(() => Math.round(results.reduce((s, r) => s + r.totalScore, 0) / Math.max(1, results.length)), [results]);
   const perfect = avg >= 95;
+  const right = results.filter(r => r.totalScore >= 76).length;
   return (
-    <div className="mt-6 space-y-4">
-      <div className="rounded-3xl border border-border bg-card p-6 text-center">
-        <Sparkles className="mx-auto h-8 w-8 text-gold" />
-        <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">Checkpoint Score</p>
-        <h2 className="mt-1 font-display text-5xl font-bold text-gradient-primary">{avg}</h2>
-        <p className="mt-2 text-xs text-muted-foreground">{perfect ? "Perfect — +250 XP bonus!" : "+100 XP — keep going!"}</p>
-      </div>
-      <div className="space-y-2">
-        {results.map((r) => (
-          <div key={r.word.id} className="rounded-2xl bg-card p-3 ring-1 ring-border">
-            <div className="flex items-center justify-between">
-              <p className="font-display text-base font-bold">{r.word.word}</p>
-              <div className="flex items-center gap-2">
-                {r.totalScore >= 76 ? <CheckCircle2 className="h-4 w-4 text-success" /> : <XCircle className="h-4 w-4 text-danger" />}
-                <span className="font-display text-sm font-bold tabular-nums">{r.totalScore}</span>
-              </div>
-            </div>
-            <div className="mt-1 flex gap-3 text-[10px] uppercase tracking-widest text-muted-foreground">
-              <span>Pron {r.pronunciationScore}</span>
-              <span>Def {r.definitionScore}</span>
-              <span>Ctx {r.contextScore}</span>
-            </div>
-            <p className="mt-1 text-xs text-foreground/80">{r.feedback}</p>
+    <div className="mt-6 space-y-6 text-center">
+      <div className="flex justify-center"><LexiqMascot listening={false} /></div>
+      <h2 className="font-display text-3xl font-bold text-success">{perfect ? "Perfect lesson!" : "Lesson complete!"}</h2>
+      <div className="grid grid-cols-3 gap-3">
+        {[{ label: "Total XP", value: perfect ? 250 : 100, cls: "border-gold text-gold" }, { label: "Score", value: `${avg}%`, cls: "border-success text-success" }, { label: "Correct", value: `${right}/${results.length}`, cls: "border-primary text-primary" }].map(t => (
+          <div key={t.label} className={`overflow-hidden rounded-2xl border-2 ${t.cls}`}>
+            <p className="bg-current/0 py-1 text-[10px] font-bold uppercase tracking-widest">{t.label}</p>
+            <p className="bg-card py-3 font-display text-xl font-bold text-foreground">{t.value}</p>
           </div>
         ))}
       </div>
-      <button onClick={onDone} className="w-full rounded-full bg-primary py-3 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground glow-primary">
-        Back to Test Menu
-      </button>
+      <div className="space-y-2 text-left">
+        {results.map((r) => (
+          <div key={r.word.id} className="flex items-start gap-3 rounded-2xl border-2 border-border bg-card p-3">
+            {r.totalScore >= 76 ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />}
+            <div className="min-w-0 flex-1"><p className="font-display font-bold">{r.word.word} <span className="text-sm text-muted-foreground tabular-nums">· {r.totalScore}</span></p><p className="mt-0.5 text-xs text-muted-foreground">{r.feedback}</p></div>
+          </div>
+        ))}
+      </div>
+      <button onClick={onDone} className="duo-btn duo-green h-12 w-full rounded-2xl font-display text-sm font-bold uppercase tracking-widest">Continue</button>
     </div>
   );
 }

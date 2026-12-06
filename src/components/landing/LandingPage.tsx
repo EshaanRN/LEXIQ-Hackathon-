@@ -80,7 +80,7 @@ export function LandingPage() {
             <p className="mx-auto mt-5 max-w-sm text-base leading-relaxed text-primary-foreground/80 lg:mx-0 sm:text-lg">Turn class notes into flashcards, build a streak, and learn with Knox by your side.</p>
             <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3 lg:mx-0">
               <Button asChild size="lg" className="home-cta h-14 rounded-2xl text-base font-bold"><Link to="/auth">Start my adventure <ArrowRight className="size-5" /></Link></Button>
-              <Button asChild size="lg" variant="ghost" className="h-12 rounded-2xl border-2 border-primary-foreground/25 font-bold hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/auth"><GraduationCap className="size-5" /> Explore SAT & ACT</Link></Button>
+              <Button asChild size="lg" variant="ghost" className="h-12 rounded-2xl border-2 border-primary-foreground/25 font-bold hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/auth"><GraduationCap className="size-5" /> Explore ready-made flashcard sets</Link></Button>
             </div>
             <p className="mt-4 text-xs font-medium text-primary-foreground/70">100% free. Zero ads. Just learning.</p>
           </div>
